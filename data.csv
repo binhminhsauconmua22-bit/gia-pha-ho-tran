@@ -1,147 +1,147 @@
-id,parent_id,generation,order,name,alias,gender,birth_death,death_anniv,spouse,bio
-T1_01,,1,1,Tr?n Minh T??ng,Th??ng t?,Nam,[Ch?a r�],,[Ch?a r�],Th??ng t? theo s? ?? �ng n?i v? v� b? sung c?a gia ?�nh.
-T2_01,T1_01,2,1,Tr?n Hi?u H?nh,,Nam,[Ch?a r�],,[Ch?a r�],"Con c? Tr?n Minh T??ng. Sinh h? 6 con trai: An, N?ng, Qu?ng, T?i, Kh�m, To�n."
-T3_01,T2_01,3,1,Tr?n Ph�c An,,Nam,[Ch?a r�],,[Ch?a r�],Con th? nh?t c? Tr?n Hi?u H?nh. C� con l� Tr?n ?�nh Rao.
-T3_02,T2_01,3,2,Tr?n Ph�c N?ng,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 2 c? Tr?n Hi?u H?nh.
-T3_03,T2_01,3,3,Tr?n Ph�c Qu?ng,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 3 c? Tr?n Hi?u H?nh.
-T3_04,T2_01,3,4,Tr?n Ph�c T?i,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 4 c? Tr?n Hi?u H?nh.
-T3_05,T2_01,3,5,Tr?n Ph�c Kh�m,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 5 c? Tr?n Hi?u H?nh.
-T3_06,T2_01,3,6,Tr?n Ph�c To�n,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 6 c? Tr?n Hi?u H?nh.
-T4_01,T3_01,4,1,Tr?n ?�nh Rao,,Nam,[Ch?a r�],,V? Th? Y,"Con c? Tr?n Ph�c An. V? l� V? Th? Y, sinh ra c? Tr?n ?�nh C?i."
-T5_01,T4_01,5,1,Tr?n ?�nh C?i,,Nam,[Ch?a r�],,B�i Th? N?i,"Con c? Tr?n ?�nh Rao & V? Th? Y. L?y B�i Th? N?i, sinh c? Tr?n ?�nh L? v� c? Tr?n ?�nh Chuy�n."
-T6_01,T5_01,6,1,Tr?n ?�nh L?,Tr?n V?n L? (C? x� l?),Nam,[Ch?a r� n?m sinh/m?t],15-5 �L,"1. B� C? (ghi ch� t�n th?t: B�i Th? Thu, m?t 12-6 �L); 2. B� Hai (ghi ch� t�n th?t: Cao Th? Ph?, m?t 14-12 �L); 3. B� Ba (ghi ch� t�n th?t: B�i Th? Y�ng, m?t 22-6 �L)","T�n g?i kh�c l� Tr?n V?n L? nh? trong gia ph? ghi ch�p. M? c?i t�ng sau ??n Nam N?i, Tr?c Ninh, Nam ??nh. L?u � ??i chi?u t�n 3 b� v?i b?n gia ph? g?c (tr.11)."
-T6_02,T5_01,6,2,Tr?n ?�nh Chuy�n,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 2 c? Tr?n ?�nh C?i & B�i Th? N?i. Ghi ch�: qu� Tr?c Thu?n.
-D1_01,T6_01,7,1,Tr?n V?n T??ng,�ng Ph� T??ng,Nam,Th? 37 tu?i (n?m m?t kh�ng r�),24-4 �L,[Ch?a r� t�n v?],"Con C? Tr?n V?n L? (Tr?n ?�nh L?) & B� C? B�i Th? Thu (tr.11). L�m Ph� L�, t?c g?i �ng Ph� T??ng. N?m 37 tu?i b?t m�n v? c�u chuy?n gia ?�nh, ng�y 24-4 �L th?t c? quy�n sinh. M? ph?n c?i t�ng ?? sau ??n Nam N?i, huy?n Tr?c Ninh, t?nh Nam ??nh. Sinh h? 2 con trai."
-D2_01,D1_01,8,1,Tr?n V?n Ph�c,,Nam,M?t s?m (kh�ng r� n?m),,[Ch?a r� t�n v?],"Con tr??ng C? Tr?n V?n T??ng. M?t s?m, sinh h? 2 trai, 2 g�i."
-D2_02,D1_01,8,2,Tr?n V?n ??c,�ng Binh ??c,Nam,[Ch?a r�],,[Ch?a r� t�n v?],"Con th? hai C? Tr?n V?n T??ng. Tr??c ?i l�nh cho Ph�p (�ng Binh ??c). Sinh s?ng v� m?t t?i khu x�m B�nh Xu�n, x� B�nh Thu?n, huy?n ??i T?, t?nh Th�i Nguy�n. Sinh h? 1 trai, 2 g�i."
-D3_01,D2_01,9,1,Tr?n V?n T�m,,Nam,M?t n?m 50 tu?i,,[Ch?a r� t�n v?],"L�m ?n sinh s?ng ? l�ng S? H?i, huy?n Ngh?a H?ng, t?nh Nam ??nh. M? ch�n t?i qu� qu�n. Sinh h? 3 trai, 2 g�i."
-D3_02,D2_01,9,2,Tr?n V?n Ch�,�ng Binh Ch�,Nam,M?t kho?ng 50 tu?i,,[Ch?a r� t�n v?],"Tr??c ?i l�nh cho Ph�p. L�m ?n sinh s?ng t?i x� H?i L?ng, huy?n Ngh?a H?ng, t?nh Nam ??nh. M? ch�n t?i qu� qu�n. Sinh h? 1 trai, 1 g�i."
-D3_03,D2_01,9,3,Tr?n Th? Ng�t,,N?,[Ch?a r�],,"Tr?n V?n C?n (l�ng Qui Nh?t, Ngh?a H?ng; m?t 1972)","Theo ??o Thi�n Ch�a Gi�o. N?m 1954 di c? v� Nam c�ng 2 con. M?t t?i C? X� T? Do, ???ng CMT8 (Ph?m H?ng Th�i c?), Q. T�n B�nh, Gia ??nh."
-D3_04,D2_01,9,4,Tr?n Th? Th?m,B� Ph�n B�t,N?,[Ch?a r�],,�ng Th�ng Ph�n th?i Ph�p thu?c (B�t) ? H� N?i [v? hai],"L?y l�m hai m?t �ng Th�ng Ph�n th?i Ph�p thu?c ? H� N?i. C? gia ?�nh sinh s?ng t?i H� N?i t? tr??c t?i nay. Sinh h? 2 trai, 3 g�i (h? ?inh)."
-D3_05,D2_02,9,1,Tr?n V?n Nh?,,Nam,[Ch?a r�],,[Ch?a r�],Con trai �ng Tr?n V?n ??c (Th�i Nguy�n).
-D3_06,D2_02,9,2,[Ch?a r� t�n h�y - B� T?n],B� T?n,N?,[Ch?a r�],,[Ch?a r�],Con g�i �ng Tr?n V?n ??c. L?y ch?ng ? Th�i Nguy�n.
-D3_07,D2_02,9,3,[Ch?a r� t�n h�y - B� Toe],B� Toe,N?,[Ch?a r�],,[Ch?a r�],Con g�i �ng Tr?n V?n ??c. L?y ch?ng ? Th�i Nguy�n.
-D4_01,D3_01,10,1,Tr?n V?n T?,,Nam,M?t 15-10-1981 (T�n D?u),18-9 �L,[Ch?a r�],"N?m 1980 ?em gia ?�nh v�o Nam l�m ?n t?i ?p C�t Ti�n, x� Ph� M?, t?nh L�m ??ng. M? ch�n t?i ngh?a trang B�nh H?ng H�a (B� Qu?o)."
-D4_02,D3_01,10,2,Tr?n V?n M�i,,Nam,[Ch?a r�],,[Ch?a r�],Con trai th? hai �ng Tr?n V?n T�m.
-D4_03,D3_01,10,3,Tr?n V?n T?,,Nam,[Ch?a r�],,[Ch?a r�],Con trai th? ba �ng Tr?n V?n T�m.
-D4_04,D3_01,10,4,Tr?n Th? To�n,,N?,[Ch?a r�],,[Ch?a r�],Con g�i �ng Tr?n V?n T�m.
-D4_05,D3_01,10,5,Tr?n Th? Ng?n,,N?,[Ch?a r�],,[Ch?a r�],Con g�i �ng Tr?n V?n T�m.
-D4_06,D3_02,10,1,Tr?n V?n M?u,,Nam,M?t n?m 1981,,[Ch?a r�],"Ho?t ??ng C�ch M?ng, gia nh?p ??ng C?ng S?n, l�m Th??ng Nghi?p t?nh ??ng Nai. ?em gia ?�nh v� Nam l�m ?n ? x� T�n Hi?p, Bi�n H�a, ??ng Nai."
-D4_07,D3_02,10,2,[Ch?a r� t�n - Con g�i �ng Binh Ch�],,N?,[Ch?a r�],,[Ch?a r�],Gia ph? g?c ghi kh�ng bi?t t�n.
-D4_08,D3_03,10,1,Tr?n Huynh ?i?p,,Nam,[Ch?a r�],,Nguy?n Th?c L??ng (D??c s?),"H?c Th? ??c, ??i �y ch? ?? c?. H?c t?p c?i t?o v?, ?i ch??ng tr�nh HO 5 sang Hoa K? th�ng 11/1990. Sinh h? 4 con: Tr?n Nguy�n Qu�n, Tr?n Nguy�n B�nh, Tr?n Giao Ly, Tr?n Thu Giang."
-D4_09,D3_03,10,2,Tr?n Th? Tuy?t,D�ng,N?,[Ch?a r�],,Tr?n ?�nh Th?,"Sinh 4 trai, 3 g�i. ?i ?o�n t? v?i ch?ng b�n �c ??i L?i n?m 1991."
-D4_10,D3_04,10,1,?inh V?n Ti?p,,Nam,[Ch?a r�],,[Ch?a r�],Con trai B� Tr?n Th? Th?m (B� Ph�n B�t). S?ng t?i H� N?i.
-D4_11,D3_04,10,2,?inh V?n Li?n,,Nam,[Ch?a r�],,[Ch?a r�],Con trai B� Tr?n Th? Th?m (B� Ph�n B�t). S?ng t?i H� N?i.
-D4_12,D3_04,10,3,?inh Th? M�o,,N?,[Ch?a r�],,[Ch?a r�],Con g�i B� Tr?n Th? Th?m (B� Ph�n B�t). S?ng t?i H� N?i.
-D4_13,D3_04,10,4,?inh Th? ?i?m,,N?,[Ch?a r�],,[Ch?a r�],Con g�i B� Tr?n Th? Th?m (B� Ph�n B�t). S?ng t?i H� N?i.
-D4_14,D3_04,10,5,?inh Th? Ch?nh,,N?,[Ch?a r�],,[Ch?a r�],Con g�i B� Tr?n Th? Th?m (B� Ph�n B�t). S?ng t?i H� N?i.
-D5_01,D4_08,11,1,Tr?n Nguy�n Qu�n,,Nam [?],[Ch?a r�],,,Con �ng Tr?n Huynh ?i?p & b� Nguy?n Th?c L??ng. Sang Hoa K? n?m 1990 (HO 5).
-D5_02,D4_08,11,2,Tr?n Nguy�n B�nh,,Nam [?],[Ch?a r�],,,Con �ng Tr?n Huynh ?i?p & b� Nguy?n Th?c L??ng. Sang Hoa K? n?m 1990 (HO 5).
-D5_03,D4_08,11,3,Tr?n Giao Ly,,N? [?],[Ch?a r�],,,Con �ng Tr?n Huynh ?i?p & b� Nguy?n Th?c L??ng. Sang Hoa K? n?m 1990 (HO 5).
-D5_04,D4_08,11,4,Tr?n Thu Giang,,N? [?],[Ch?a r�],,,Con �ng Tr?n Huynh ?i?p & b� Nguy?n Th?c L??ng. Sang Hoa K? n?m 1990 (HO 5).
-D1_02,T6_01,7,2,Tr?n Duy Hu?,C? C?u Hu?,Nam,M?t s?m (kh�ng r� n?m),15-1 �L (gi? H?u),[Ch?a r� t�n v?],"Chi C? B� Hai (tr.13). L�m L� Tr??ng, c� c�ng khai kh?n l�ng S? H?i, c�ng nhi?u ru?ng ??t l�m ??n v� Nh� Th?. Theo ??o Thi�n Ch�a Gi�o. M? ph?n c?i t�ng t?i l?ng h? Tr?n (g?n m? C� ??ng c?), th�n S? L�m Nam, Ngh?a H�ng, Ngh?a H?ng, Nam ??nh."
-D1_03,T6_01,7,3,Tr?n Duy Thu?n,C? B� M?c,Nam,Th? 37 tu?i (n?m m?t kh�ng r�),16-2 �L,"[Ch?a r� t�n v? - m?t 9-7 �L, th? ngo�i 70]","Chi C? B� Hai (tr.14). L�m L� Tr??ng, C?u Ph?m b� h?. Theo ??o Thi�n Ch�a Gi�o. M? c?i t�ng t?i l?ng h? Tr?n, ngh?a trang th�n V?n Gi�o, Ngh?a H�ng, Ngh?a H?ng, Nam ??nh. V? di c? v�o Nam 1954, m? t?i T�n Mai, Bi�n H�a."
-D1_04,T6_01,7,4,Tr?n Duy Thu?n,,Nam,M?t l�c 24 tu?i (ch?a l?p gia ?�nh),9-6 �L,,"Chi C? B� Hai (tr.18). Ch?t l�c m?i 24 tu?i, ch?a l?p gia ?�nh."
-D2_03,D1_02,8,1,Tr?n Duy L?i,C? T?ng L?i,Nam,Th? 76 tu?i; m?t 3-12 K? H?i,3-12 �L,[Ch?a r� t�n v? - m?t ngo�i B?c],"L�m Ph� T?ng. Di c? v�o Nam 1954. M? ch�n t?i x� B�i M�n, huy?n H�c M�n, t?nh Gia ??nh. Sinh 3 trai, 2 g�i."
-D2_04,D1_02,8,2,Tr?n Th? Thi?p,,N?,M?t l�c c�n �t tu?i,,,"Con g�i C? Tr?n Duy Hu?. M?t l�c c�n �t tu?i; m? c?i t�ng t?i l?ng h? Tr?n, th�n S? L�m Nam, Ngh?a H�ng, Ngh?a H?ng."
-D3_08,D2_03,9,1,Tr?n Duy C??ng,�ng H?i C??ng,Nam,M?t 4-8-1987,10-7 �L,Tr?n Th? H�t (con C? Cai Khoa),"L�m Ph� H?i r?i X� ?y. M? t?i x� B�i M�n, H�c M�n, Gia ??nh. V? m?t t?i Ph�t Di?m, m? t?i l?ng h? Tr?n, th�n V?n Gi�o. Sinh 3 trai, 4 g�i."
-D3_09,D2_03,9,2,Tr?n Duy Kh?c,L?u,Nam,[Ch?a r�],,L?i Th? Tuy?t (con C? Cai V?nh),"L�m ?n t?i T�n Mai, Bi�n H�a. Sinh 2 trai, 4 g�i."
-D3_10,D2_03,9,3,Tr?n Duy Th?ng,,Nam,[Ch?a r�],,[Ch?a r�],"Di c? v�o Nam 1954. Sinh 2 trai, 1 g�i: Tr?n Duy Th?ng, Tr?n Duy Ti?n, Tr?n Th? Nguy?t �nh."
-D3_11,D2_03,9,4,Tr?n Th? Sen,,N?,M?t ngo�i 60 tu?i,,Nguy?n Th? Nghi?p (con C? Ch�nh T?ng M�i),"Di c? v�o Nam 1954. M? t?i x� L?c Quang, H�c M�n, Gia ??nh. Sinh 2 trai, 1 g�i: Nguy?n H?u Di?p, Nguy?n H?u Chi, Nguy?n Th? ?i?p."
-D3_12,D2_03,9,5,Tr?n Th? Nh?,,N?,"M?t 30-7-1960 (Canh T�), ngo�i 40 tu?i",7-6 �L,V? Ng?c Ngo?n (con C? Ch�nh T?ng Ti?ng),"Di c? v�o Nam 1954. M? c?i t�ng t?i x� L?c Quang, H�c M�n, Gia ??nh. Sinh 3 trai, 3 g�i: V? Ng?c C?i, V? Ng?c Kha, V? Ng?c Nghi�m, V? Th? Hu?, V? Th? Hoa, V? Th? ?�o."
-D2_05,D1_03,8,1,Tr?n Duy Qui,C? C?u Qui,Nam,Th? 49 tu?i,6-6 �L,Tr?n Th? C�c (m?t 21-12-1987 / 1-11 ?inh M�o),"L�m L� Tr??ng. M? t?i l?ng h? Tr?n, ngh?a trang th�n V?n Gi�o. Kh�ng c� con ru?t, nu�i con trai Tr?n H?u Ngh? v� con g�i nu�i Tr?n Th? Thi."
-D2_06,D1_03,8,2,Tr?n Duy Long,C? Ch�nh R?ng,Nam,Th? 59 tu?i,5-8 �L,?�o Th? S? (m?t 10-1-1990 / Canh Ng? t?i Hoa K?),"Ch�nh H?i th?i Ph�p, X� ?y. Di c? 1954, m? t?i T�n Mai, Bi�n H�a. Sinh 6 trai, 3 g�i: Thi?u, Thi?u, Chi?u, Si�u, M?nh, Th??ng, Nga, Y?n, Uy�n."
-D2_07,D1_03,8,3,Tr?n Duy Ph??ng,�ng L� Ph??ng,Nam,"M?t 1944, th? 37 tu?i",24-9 �L,1. Tr?n Th? ?i?p (m?t 9-2 �L); 2. Tr?n Th? Nh�n,"Ch??ng B?, L� Tr??ng l�ng S? H?i. Hy sinh n?m 1944 do m�y bay M? oanh k�ch l?m t�u h�ng. Sinh 3 trai, 2 g�i (Ho�ng, Phong, Minh Nguy?t, �nh Tuy?t...)."
-D2_08,D1_03,8,4,Tr?n Th? Lan,,N?,[Ch?a r�],,�ng Vi�m (�ng Cai Vi�m),"L?y ch?ng v�ng Th?ch Bi, Ngo?i V?i, Tr?c Ninh, Nam ??nh. Sinh 1 trai (?�m), 2 g�i (Nhung, V�c)."
-D2_09,D1_03,8,5,Tr?n Th? V�t,,N?,[Ch?a r�],1-2 �L,?�o V?n Gi?n (m?t 3-5 �L),"Di c? 1954. M? hai c? t?i T�n Mai, Bi�n H�a. Sinh 3 trai, 4 g�i (Th�ng, Hai, ??o, Vu�ng, C?y, M?n, ??)."
-D3_13,D2_06,9,1,Tr?n Duy Thi?u,,Nam,Th? 25 tu?i,3-6 �L,B� H?ng (sau t�i gi� v?i �ng Song),"C� khi?u �m nh?c. M? t?i l?ng h? Tr?n, th�n V?n Gi�o. Sinh 1 g�i: Tr?n Th? V�n."
-D3_14,D2_06,9,2,Tr?n Quang Thi?u,,Nam,[Ch?a r�],,Ng� Th? H?i,"??i �y C�ng Binh ch? ?? c?. Di t?n sang Hoa K? 1975. Sinh 4 con: Th?, Thu?n, H�n, Lisa Thuy Vi Tr?n."
-D3_15,D2_06,9,3,Tr?n Minh Chi?u,,Nam,[Ch?a r�],,L� Th? Tuy?t,"??i �y B? Binh ch? ?? c?. Di t?n sang Hoa K? 1975. Sinh 3 con: Qu�n, Quan, Chi."
-D3_16,D2_07,9,1,Tr?n Duy Ho�ng,,Nam,[Ch?a r�],,Nguy?n Th? Kim Dung,"Di c? 1954, s?ng t?i 476/12 E L� V?n S?, Q.3, S�i G�n. Sinh 4 con: Huy, Hi?u, Hi?n, Linh."
-D3_17,D2_07,9,2,Tr?n Duy Phong,�ng Quy?n,Nam,[Ch?a r�],,1. V? Th? Loan (m?t 23-3-1987); 2. Nguy?n Th? Ch�n,??i �y Ph�o Binh Nh?y D�. ?i HO sang Hoa K? 1991. Sinh Tr?n V? Ng?c Th�y v� Tr?n Kim Nancy.
-D3_18,D2_07,9,3,Tr?n Th? Minh Nguy?t,,N?,[Ch?a r�],,V? Quang Nghinh,"?i ch??ng tr�nh HO 6 sang Hoa K? 23-5-1991. Sinh 5 trai, 5 g�i."
-D3_19,D2_07,9,4,Tr?n Th? �nh Tuy?t,,N?,[Ch?a r�],,1. Ninh Th? Du?t (m?t 1979); 2. Nguy?n Huy Kh�i,"Con b� k? Tr?n Th? Nh�n. V??t bi�n sang Hoa K?, sinh 2 con: Ninh Th? Duy, Ninh Th? B?o V�n."
-D1_05,T6_01,7,5,Tr?n V?n Vi?t,,Nam,"M?t 15-10-1904 (Gi�p Th�n), th? 37 tu?i",15-10 �L,Phan Th? N?m (m?t 63 tu?i; 28-7 �L),"Chi C? B� Ba (tr.19). Ch�nh b�t ph?m xu?t ??i. M? c?i t�ng t?i Nam N?i, Tr?c Ninh. V? ti?t h?nh, m? t?i l?ng h? Tr?n, S? L�m Nam. Sinh 3 trai, 1 g�i."
-D1_06,T6_01,7,6,B� Ph� H?nh [?],B� Ph� H?nh,N?,[Ch?a r�],,"[Ch?a r� - m?n Qui ??, Nam Tr?c]","Kh�ng r� t�n t?c. Sinh h? B� Ch�nh T?p, �ng Ngo, �ng R??c."
-D1_07,T6_01,7,7,B� ??i V?ng [?],B� ??i V?ng,N?,[Ch?a r�],,[Ch?a r� - t?nh Ki?n An],Kh�ng r� t�n t?c. Theo th�n ph? t�c gi? ch? nghe tin l�m ?n sinh s?ng t?i t?nh Ki?n An.
-D2_10,D1_05,8,1,Tr?n V?n Ch�nh,,Nam,Th? 59 tu?i; m?t 18-4 ?t M�i (1955),18-4 �L,1. ?o�n Th? L??t (m?t 30-6-1979); 2. ?o�n Th? ?t (m?t 2-12-1988),"Ph� Qu?n, T? ph?m v?n giai, H?ng l� thi?u khanh, Thi?u �y B?o An ?o�n. H?a t�ng c?t ?? t?i Ch�a Th�ch Ca T? (Ch�a S? N?), Q.3. Sinh L?ch, Gi�m, Th�nh, N?i, Oanh."
-D2_11,D1_05,8,2,Tr?n V?n Trung,C? B� Trung,Nam,Th? 88 tu?i; m?t 1986 (B�nh D?n),17-5 �L,"1. B� C? (??ng Th? T?n, m?t 1988); 2. B� Hai (Tr?n Th? Th�n); 3. B� Ba (??ng Th? B�ng)","H? L?i, Ph� L�, L� Tr??ng, C?u ph?m b� h?. M? t?i l?ng h? Tr?n, th�n S? L�m Nam. Sinh 3 trai, 10 g�i (g?m N?, L?a, N�i, T?, Trinh, O�nh, H�ng, D?ng, M�n, M?...)."
-D2_12,D1_05,8,3,Tr?n V?n Ho�n,C? B� Ho�n,Nam,Sinh 15-8-1904 (Gi�p Th�n); m?t 14-6-1983 (Qu� H?i),4-5 �L,"Tr?n Th? Sen (ph�p danh Di?u T?, m?t 11-1-1985)","L� Tr??ng l�ng S? H?i, Ch? T?ch UBKCHC li�n x� Vi?t H�ng. Th�n ph? t�c gi? Tr?n Ng?c Li?n. C?t ?? t?i Ch�a Th�ch Ca T?. Sinh 4 con: Li?n, C?u, Li�n, H??ng."
-D2_13,D1_05,8,4,Tr?n Th? Nh�i,,N?,Th? 86 tu?i; m?t 12-11-1988 (M?u Th�n),12-11 �L,Nguy?n V?n T�ng (m?t 37 tu?i),"Bu�n b�n t?i Ch? ?i?m, �n Ph�, Ngh?a H?i. Sinh 3 trai, 3 g�i: C?m, K?, Thi, H?i, H?i, Nhung."
-D3_20,D2_10,9,1,Tr?n Qu?c L?ch,,Nam,Sinh 1937 (?inh S?u),,Nguy?n Th? Xu�n H??ng (c�n 2 nh�n t�nh),"Chu?n T??ng VNCH, T? l?nh S? ?o�n 5 BB. ?i HO 9 sang Hoa K? 1991. Sinh 5 con ch�nh th?c v� 2 con ri�ng."
-D3_21,D2_10,9,2,Tr?n Qu?c Gi�m,�ng L�m,Nam,[Ch?a r�],,Ph?m Kh�nh Th?nh,"C? nh�n S? ??a, gi�o d?c. ?i O.D.P. sang Hoa K? 5-1990. Sinh 3 con: Kh�i, Thanh Thanh, H?ng H?nh."
-D3_22,D2_10,9,3,Tr?n Th? Th�nh,,N?,[Ch?a r�],,Ph?m Minh Giao,"?i O.D.P. sang Hoa K? 1986. Sinh 3 trai, 3 g�i."
-D3_23,D2_10,9,4,Tr?n Th? N?i,,N?,[Ch?a r�],,Nguy?n V?n Y?n,"Di c? 1954, ?i O.D.P. sang Hoa K? 1985. Sinh 3 trai, 5 g�i."
-D3_24,D2_10,9,5,Tr?n Th? Kim Oanh,,N?,[Ch?a r�],,Nguy?n Quang H�ng,"C? nh�n s? ph?m. ?i O.D.P. sang Illinois, Hoa K? ??u 1991. Sinh 2 con: Huy, Th?o."
-D3_25,D2_11,9,1,Tr?n Kh?c Trinh,,Nam,Sinh 1937 (?inh S?u),,?? Th�y H?ng,"Chu?n �y, S? quan Th? qu? Trung ?o�n 43. V??t bi�n sang Hoa K?; c� c�ng t�i x�y d?ng T? ???ng S? H?i (7-1992). Sinh 7 con."
-D3_26,D2_11,9,2,Tr?n Ng?c O�nh,,Nam,[Ch?a r�],,"1. B� C? (Tr?n Th? Ngo?t, m?t 6-6-1989); 2. B� Hai (Ph?m Th? M�a)","L�m n�ng t?i th�n S? H?i. Sinh 9 con (6 trai, 3 g�i) v?i B� C? Tr?n Th? Ngo?t v� 1 con trai (Tr?n Duy T?nh) v?i B� Hai Ph?m Th? M�a. Quy ??c s?p x?p: nam tr??c, n? sau."
-D3_27,D2_11,9,3,Tr?n V?n H�ng,,Nam,[Ch?a r�],,1. B� C? [Ch?a r� t�n]; 2. B� Hai (L?i Th? Li?u),"Sinh s?ng t?i l�ng S? H?i. Sinh 4 g�i v?i v? ??u, 4 trai v?i v? k?."
-D3_28,D2_11,9,4,Tr?n Minh D?ng,,Nam,[Ch?a r�],,Tr?n Th? Li�n,"?i B? ??i v??t Tr??ng S?n. Sinh 2 trai, 3 g�i."
-D3_29,D2_12,9,1,Tr?n Ng?c Li?n,Gi�o S? H?i / Ba X?o,Nam,Sinh 24-7-1926 (B�nh D?n),,"V? Th? T?o (m?t 1-8-1993, th? 68)","T�c gi? t?p Gia Ph? n�y. ?i O.D.P. sang Calgary, Canada 2-12-1991. Sinh 6 con: Th�ch, Ng?c, Ng�, Li�m, Thoa, Th?o."
-D3_30,D2_12,9,2,Tr?n Ng?c C?u,,Nam,Sinh 10-6-1942 (Nh�m Ng?),,1. Nguy?n Th? Hu? (ly d?); 2. Nguy?n Th? B?o L?c,"??i �y tr? b? Qu�n nhu. ?i H.O.20 sang California, Hoa K? cu?i 1993. Sinh 4 trai."
-D3_31,D2_12,9,3,Tr?n Th? Kim Li�n,,N?,Sinh 1930 (Canh Ng?),,Nguy?n Qu?c �n,"Di c? 1954, ?i O.D.P. sang Hoa K? 1993. Sinh 2 trai, 4 g�i."
-D3_32,D2_12,9,4,Tr?n Th? H??ng,,N?,Sinh 1936 (B�nh T�); m?t 33 tu?i,17-7 �L,Tr?n V?n R??ng (m?t 34 tu?i; 19-3 �L),"M? c?i t�ng t?i ngh?a ??a th�n S? L�m ?�ng. Sinh 3 trai, 2 g�i."
-D3_33,D2_11,9,5,Tr?n Th? N?,,N?,[Ch?a r�],,Ph?m V?n Ph??n,Con g�i C? Tr?n V?n Trung (B� C? ??ng Th? T?n). Nh� ch?ng h? Ph?m (Ph?m V?n Ph??n). Sinh 5 con.
-D3_34,D2_11,9,6,Tr?n Th? L?a,,N?,[Ch?a r�],,V? ?�nh Ph?c,Con g�i C? Tr?n V?n Trung (B� C? ??ng Th? T?n). Nh� ch?ng h? V? (V? ?�nh Ph?c). Sinh 6 con.
-D3_35,D2_11,9,7,Tr?n Th? N�i,,N?,[Ch?a r�],,Tr?n V?n K?,Con g�i C? Tr?n V?n Trung (B� C? ??ng Th? T?n). Nh� ch?ng h? Tr?n (Tr?n V?n K?). Sinh 2 con.
-D3_36,D2_11,9,8,Tr?n Th? T?,Tr?n Th? T? [?],N?,[Ch?a r� - m?t s?m do ch?t ?u?i],,,Con g�i C? Tr?n V?n Trung (B� C? ??ng Th? T?n). Ghi ch� b? ch?t ?u?i.
-D3_37,D2_11,9,9,Tr?n Th? ?�o,,N?,[Ch?a r�],,Ph?m V?n Chi?u,Con g�i C? Tr?n V?n Trung (B� Hai Tr?n Th? Th�n). Nh� ch?ng h? Ph?m (Ph?m V?n Chi?u). Sinh 6 con.
-D3_38,D2_11,9,10,Tr?n Th? M�n,,N?,[Ch?a r�],,[Ch?a r�],Con g�i C? Tr?n V?n Trung (B� Hai Tr?n Th? Th�n). Sinh 3 con.
-D3_39,D2_11,9,11,Tr?n Th? M?,,N?,[Ch?a r�],,[Ch?a r�],Con g�i C? Tr?n V?n Trung (B� Hai Tr?n Th? Th�n). Sinh 4 con.
-D4_15,D3_25,10,1,Tr?n Kh?c Tu?n Kh?i,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 1 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng.
-D4_16,D3_25,10,2,Tr?n Kh?c ??nh,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 2 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng.
-D4_17,D3_25,10,3,Tr?n Kh?c ??t,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 3 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng.
-D4_18,D3_25,10,4,Tr?n Th�y Thu?n,,N?,[Ch?a r�],,[Ch?a r�],"Con th? 4 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng. Sinh 2 con: Duy, H�a (??i 11)."
-D4_19,D3_25,10,5,Tr?n Th�y Thoa,,N?,[Ch?a r�],,[Ch?a r�],"Con th? 5 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng. Sinh 2 con: V�n, ??t (??i 11)."
-D4_20,D3_25,10,6,Tr?n Th? V�n Trang,,N?,[Ch?a r�],,[Ch?a r�],Con th? 6 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng.
-D4_21,D3_25,10,7,Tr?n Th? B�ch Lan,,N?,[Ch?a r�],,[Ch?a r�],Con th? 7 �ng Tr?n Kh?c Trinh & b� ?? Th�y H?ng. C� con t�n V? (??i 11).
-D4_22,D3_26,10,1,Tr?n V?n Th�i,,Nam,[Ch?a r�],,?? Th? Oanh,"Con th? 1 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. Sinh 2 con g�i: Tr?n Th? Minh, Tr?n Th? D?u."
-D4_23,D3_26,10,2,Tr?n V?n H?ng,Tr?n ?�nh H?ng (theo gia ph? g?c),Nam,[Ch?a r�],,L?u Th? Ng?c,"Con th? 2 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. Th�n ph? ng??i l?p b?ng. Sinh 2 con trai: Tr?n V?n Ph�, Tr?n V?n To�n."
-D4_24,D3_26,10,3,Tr?n V?n D??ng,Tr?n Xu�n D??ng (theo gia ph? g?c),Nam,[Ch?a r�],,Tr?n Th? Nhung,"Con th? 3 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. Sinh 1 trai (Tr?n V?n ???ng), 1 g�i (Tr?n Th? Nh??ng)."
-D4_25,D3_26,10,4,Tr?n Ng?c H??ng,Tr?n V?n H??ng [?],Nam,[Ch?a r�],,L?i Th? Ngo�n,"Con th? 4 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. L?u � ??i chi?u t�n ??m (Ng?c/V?n). Sinh 1 trai (Tr?n V?n Hoan), 2 g�i (Tr?n Th? Ho�i, Tr?n Th? H??ng)."
-D4_26,D3_26,10,5,Tr?n V?n ?�ng,,Nam,[Ch?a r�],,Tr?n Th? H??ng,"Con th? 5 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. Sinh 2 trai (Tr?n Duy L??ng, Tr?n Ng?c Duy), 2 g�i (Tr?n Th? H?nh, Tr?n Th? Xu�n)."
-D4_27,D3_26,10,6,Tr?n Ng?c Th?ch,Tr?n Ng?c Th?nh [?],Nam,[Ch?a r�],,T Th? T�m [Ch?a r� h? ??y ??],"Con th? 6 (trai) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. L?u � ??i chi?u t�n (Th?ch/Th?nh). Sinh 1 trai (Tr?n Ng?c V?), 1 g�i (Tr?n Th? Linh)."
-D4_28,D3_26,10,7,Tr?n Th? Nh�m,,N?,[Ch?a r�],,[?� ly h�n ch?ng - Ch?a r� t�n],"Con th? 7 (g�i ??u) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t (s?p x?p nam tr??c, n? sau n�n sau ch� Th?ch). Sinh 1 trai (Tr?n V?n To?n), 1 g�i (Tr?n Th? Nh�n)."
-D4_29,D3_26,10,8,Tr?n Th? B�ch,,N?,[Ch?a r�],,Nguy?n V?n ??i,"Con th? 8 (g�i) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. Sinh 2 con trai: Nguy?n V?n Kh�, Nguy?n V?n Hu?nh."
-D4_30,D3_26,10,9,Tr?n Th? Nguy?t,,N?,[Ch?a r�],,Nguy?n V?n Thu?n,Con th? 9 (g�i) �ng Tr?n Ng?c O�nh & B� C? Tr?n Th? Ngo?t. C� 2 con trai ?ang c?p nh?t.
-D4_31,D3_26,10,10,Tr?n Duy T?nh,Tr?n V?n T?nh (theo gia ph? g?c),Nam,[Ch?a r�],,?? Th? Y?n,Con th? 10 (con trai B� Hai Ph?m Th? M�a). C� 1 con ?ang c?p nh?t.
-D4_32,D3_27,10,1,Tr?n Th? Huy?n,,N?,[Ch?a r�],,[Ch?a r�],Con th? 1 �ng Tr?n V?n H�ng (B� C? - ch?a r� t�n).
-D4_33,D3_27,10,2,Tr?n Th? H?ng,,N?,[Ch?a r�],,[Ch?a r�],Con th? 2 �ng Tr?n V?n H�ng (B� C? - ch?a r� t�n).
-D4_34,D3_27,10,3,Tr?n Th? Th?o,,N?,[Ch?a r�],,[Ch?a r�],Con th? 3 �ng Tr?n V?n H�ng (B� C? - ch?a r� t�n).
-D4_35,D3_27,10,4,Tr?n Th? Y?n,,N?,[Ch?a r�],,[Ch?a r�],Con th? 4 �ng Tr?n V?n H�ng (B� C? - ch?a r� t�n).
-D4_36,D3_27,10,5,Tr?n V?n B??ng,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 5 �ng Tr?n V?n H�ng (B� Hai L?i Th? Li?u).
-D4_37,D3_27,10,6,Tr?n H?u Ki�n,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 6 �ng Tr?n V?n H�ng (B� Hai L?i Th? Li?u).
-D4_38,D3_27,10,7,Tr?n V?n B?c,,Nam,[Ch?a r� - sinh ?�i v?i Tr?n V?n B�nh],,[Ch?a r�],Con th? 7 �ng Tr?n V?n H�ng (B� Hai L?i Th? Li?u). Sinh ?�i v?i Tr?n V?n B�nh.
-D4_39,D3_27,10,8,Tr?n V?n B�nh,,Nam,[Ch?a r� - sinh ?�i v?i Tr?n V?n B?c],,[Ch?a r�],Con th? 8 �ng Tr?n V?n H�ng (B� Hai L?i Th? Li?u). Sinh ?�i v?i Tr?n V?n B?c.
-D4_40,D3_28,10,1,Tr?n V?n S?u,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 1 �ng Tr?n Minh D?ng & b� Tr?n Th? Li�n.
-D4_41,D3_28,10,2,Tr?n V?n Tr?ng,,Nam,[Ch?a r�],,[Ch?a r�],Con th? 2 �ng Tr?n Minh D?ng & b� Tr?n Th? Li�n.
-D4_42,D3_28,10,3,Tr?n Th? Huy?n,,N?,[Ch?a r�],,[Ch?a r�],Con th? 3 �ng Tr?n Minh D?ng & b� Tr?n Th? Li�n.
-D4_43,D3_28,10,4,Tr?n Th? C�c,,N?,[Ch?a r�],,[Ch?a r�],Con th? 4 �ng Tr?n Minh D?ng & b� Tr?n Th? Li�n.
-D4_44,D3_28,10,5,Tr?n Th? Th?ng,,N?,[Ch?a r�],,[Ch?a r�],Con th? 5 �ng Tr?n Minh D?ng & b� Tr?n Th? Li�n.
-D5_05,D4_18,11,1,Duy [?],,Nam [?],[Ch?a r�],,,Con th? 1 b� Tr?n Th�y Thu?n (h? cha ch?a r� trong gia ph?).
-D5_06,D4_18,11,2,H�a [?],,[Ch?a r�],[Ch?a r�],,,Con th? 2 b� Tr?n Th�y Thu?n (h? cha ch?a r� trong gia ph?).
-D5_07,D4_19,11,1,V�n [?],,N? [?],[Ch?a r�],,,Con th? 1 b� Tr?n Th�y Thoa (h? cha ch?a r� trong gia ph?).
-D5_08,D4_19,11,2,??t [?],,Nam [?],[Ch?a r�],,,Con th? 2 b� Tr?n Th�y Thoa (h? cha ch?a r� trong gia ph?).
-D5_09,D4_21,11,1,V? [?],,Nam [?],[Ch?a r�],,,Con b� Tr?n Th? B�ch Lan (h? cha ch?a r� trong gia ph?).
-D5_10,D4_22,11,1,Tr?n Th? Minh,,N?,[Ch?a r�],,,Con th? 1 �ng Tr?n V?n Th�i & b� ?? Th? Oanh.
-D5_11,D4_22,11,2,Tr?n Th? D?u,,N?,[Ch?a r�],,,Con th? 2 �ng Tr?n V?n Th�i & b� ?? Th? Oanh.
-D5_12,D4_23,11,1,Tr?n V?n Ph�,,Nam,[Ch?a r�],,,Con th? 1 �ng Tr?n V?n H?ng & b� L?u Th? Ng?c.
-D5_13,D4_23,11,2,Tr?n V?n To�n,,Nam,[Ch?a r�],,,Con th? 2 �ng Tr?n V?n H?ng & b� L?u Th? Ng?c (ng??i l?p b?ng).
-D5_14,D4_24,11,1,Tr?n V?n ???ng,,Nam,[Ch?a r�],,,Con th? 1 (trai) �ng Tr?n V?n D??ng & b� Tr?n Th? Nhung.
-D5_15,D4_24,11,2,Tr?n Th? Nh??ng,,N?,[Ch?a r�],,,Con th? 2 (g�i) �ng Tr?n V?n D??ng & b� Tr?n Th? Nhung.
-D5_16,D4_25,11,1,Tr?n V?n Hoan,,Nam,[Ch?a r�],,,Con th? 1 (trai) �ng Tr?n Ng?c H??ng & b� L?i Th? Ngo�n.
-D5_17,D4_25,11,2,Tr?n Th? Ho�i,,N?,[Ch?a r�],,,Con th? 2 (g�i) �ng Tr?n Ng?c H??ng & b� L?i Th? Ngo�n.
-D5_18,D4_25,11,3,Tr?n Th? H??ng,,N?,[Ch?a r�],,,Con th? 3 (g�i) �ng Tr?n Ng?c H??ng & b� L?i Th? Ngo�n.
-D5_19,D4_26,11,1,Tr?n Duy L??ng,,Nam,[Ch?a r�],,,Con th? 1 (trai) �ng Tr?n V?n ?�ng & b� Tr?n Th? H??ng.
-D5_20,D4_26,11,2,Tr?n Ng?c Duy,,Nam,[Ch?a r�],,,Con th? 2 (trai) �ng Tr?n V?n ?�ng & b� Tr?n Th? H??ng.
-D5_21,D4_26,11,3,Tr?n Th? H?nh,,N?,[Ch?a r�],,,Con th? 3 (g�i) �ng Tr?n V?n ?�ng & b� Tr?n Th? H??ng.
-D5_22,D4_26,11,4,Tr?n Th? Xu�n,,N?,[Ch?a r�],,,Con th? 4 (g�i) �ng Tr?n V?n ?�ng & b� Tr?n Th? H??ng.
-D5_23,D4_27,11,1,Tr?n Ng?c V?,,Nam,[Ch?a r�],,,Con th? 1 (trai) �ng Tr?n Ng?c Th?ch & b� T Th? T�m.
-D5_24,D4_27,11,2,Tr?n Th? Linh,,N?,[Ch?a r�],,,Con th? 2 (g�i) �ng Tr?n Ng?c Th?ch & b� T Th? T�m.
-D5_25,D4_28,11,1,Tr?n V?n To?n,,Nam,[Ch?a r�],,,Con th? 1 (trai) b� Tr?n Th? Nh�m.
-D5_26,D4_28,11,2,Tr?n Th? Nh�n,,N?,[Ch?a r�],,,Con th? 2 (g�i) b� Tr?n Th? Nh�m.
-D5_27,D4_29,11,1,Nguy?n V?n Kh�,,Nam,[Ch?a r�],,,Con th? 1 (trai) b� Tr?n Th? B�ch & �ng Nguy?n V?n ??i.
-D5_28,D4_29,11,2,Nguy?n V?n Hu?nh,,Nam,[Ch?a r�],,,Con th? 2 (trai) b� Tr?n Th? B�ch & �ng Nguy?n V?n ??i.
-D5_29,D4_30,11,1,[?ang c?p nh?t - Con trai 1],,Nam,[Ch?a r�],,,Con trai th? 1 b� Tr?n Th? Nguy?t & �ng Nguy?n V?n Thu?n.
-D5_30,D4_30,11,2,[?ang c?p nh?t - Con trai 2],,Nam,[Ch?a r�],,,Con trai th? 2 b� Tr?n Th? Nguy?t & �ng Nguy?n V?n Thu?n.
-D5_31,D4_31,11,1,[?ang c?p nh?t - Con ch� T?nh],,[Ch?a r�],[Ch?a r�],,,Con �ng Tr?n Duy T?nh & b� ?? Th? Y?n.
+﻿id,parent_id,generation,order,name,alias,gender,birth_death,death_anniv,spouse,bio
+T1_01,,1,1,Trần Minh Tường,Thượng tổ,Nam,[Chưa rõ],,[Chưa rõ],Thượng tổ theo sơ đồ ông nội vẽ và bổ sung của gia đình.
+T2_01,T1_01,2,1,Trần Hiếu Hạnh,,Nam,[Chưa rõ],,[Chưa rõ],"Con cụ Trần Minh Tường. Sinh hạ 6 con trai: An, Năng, Quảng, Tải, Khâm, Toán."
+T3_01,T2_01,3,1,Trần Phúc An,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ nhất cụ Trần Hiếu Hạnh. Có con là Trần Đình Rao.
+T3_02,T2_01,3,2,Trần Phúc Năng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 2 cụ Trần Hiếu Hạnh.
+T3_03,T2_01,3,3,Trần Phúc Quảng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 3 cụ Trần Hiếu Hạnh.
+T3_04,T2_01,3,4,Trần Phúc Tải,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 4 cụ Trần Hiếu Hạnh.
+T3_05,T2_01,3,5,Trần Phúc Khâm,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 5 cụ Trần Hiếu Hạnh.
+T3_06,T2_01,3,6,Trần Phúc Toán,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 6 cụ Trần Hiếu Hạnh.
+T4_01,T3_01,4,1,Trần Đình Rao,,Nam,[Chưa rõ],,Vũ Thị Y,"Con cụ Trần Phúc An. Vợ là Vũ Thị Y, sinh ra cụ Trần Đình Cải."
+T5_01,T4_01,5,1,Trần Đình Cải,,Nam,[Chưa rõ],,Bùi Thị Nổi,"Con cụ Trần Đình Rao & Vũ Thị Y. Lấy Bùi Thị Nổi, sinh cụ Trần Đình Lễ và cụ Trần Đình Chuyên."
+T6_01,T5_01,6,1,Trần Đình Lễ,Trần Văn Lễ (Cụ xã lễ),Nam,[Chưa rõ năm sinh/mất],15-5 ÂL,"1. Bà Cả (ghi chú tên thật: Bùi Thị Thu, mất 12-6 ÂL); 2. Bà Hai (ghi chú tên thật: Cao Thị Phổ, mất 14-12 ÂL); 3. Bà Ba (ghi chú tên thật: Bùi Thị Yêng, mất 22-6 ÂL)","Tên gọi khác là Trần Văn Lễ như trong gia phả ghi chép. Mộ cải táng sau Đền Nam Nội, Trực Ninh, Nam Định. Lưu ý đối chiếu tên 3 bà với bản gia phả gốc (tr.11)."
+T6_02,T5_01,6,2,Trần Đình Chuyên,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 2 cụ Trần Đình Cải & Bùi Thị Nổi. Ghi chú: quê Trực Thuận.
+D1_01,T6_01,7,1,Trần Văn Tường,Ông Phó Tường,Nam,Thọ 37 tuổi (năm mất không rõ),24-4 ÂL,[Chưa rõ tên vợ],"Con Cụ Trần Văn Lễ (Trần Đình Lễ) & Bà Cả Bùi Thị Thu (tr.11). Làm Phó Lý, tục gọi Ông Phó Tường. Năm 37 tuổi bất mãn về câu chuyện gia đình, ngày 24-4 ÂL thắt cổ quyên sinh. Mộ phần cải táng để sau Đền Nam Nội, huyện Trực Ninh, tỉnh Nam Định. Sinh hạ 2 con trai."
+D2_01,D1_01,8,1,Trần Văn Phúc,,Nam,Mất sớm (không rõ năm),,[Chưa rõ tên vợ],"Con trưởng Cụ Trần Văn Tường. Mất sớm, sinh hạ 2 trai, 2 gái."
+D2_02,D1_01,8,2,Trần Văn Đức,Ông Binh Đức,Nam,[Chưa rõ],,[Chưa rõ tên vợ],"Con thứ hai Cụ Trần Văn Tường. Trước đi lính cho Pháp (Ông Binh Đức). Sinh sống và mất tại khu xóm Bình Xuân, xã Bình Thuận, huyện Đại Từ, tỉnh Thái Nguyên. Sinh hạ 1 trai, 2 gái."
+D3_01,D2_01,9,1,Trần Văn Tâm,,Nam,Mất năm 50 tuổi,,[Chưa rõ tên vợ],"Làm ăn sinh sống ở làng Sĩ Hội, huyện Nghĩa Hưng, tỉnh Nam Định. Mộ chôn tại quê quán. Sinh hạ 3 trai, 2 gái."
+D3_02,D2_01,9,2,Trần Văn Chí,Ông Binh Chí,Nam,Mất khoảng 50 tuổi,,[Chưa rõ tên vợ],"Trước đi lính cho Pháp. Làm ăn sinh sống tại xã Hải Lạng, huyện Nghĩa Hưng, tỉnh Nam Định. Mộ chôn tại quê quán. Sinh hạ 1 trai, 1 gái."
+D3_03,D2_01,9,3,Trần Thị Ngát,,Nữ,[Chưa rõ],,"Trần Văn Cẩn (làng Qui Nhất, Nghĩa Hưng; mất 1972)","Theo đạo Thiên Chúa Giáo. Năm 1954 di cư vô Nam cùng 2 con. Mất tại Cư Xá Tự Do, đường CMT8 (Phạm Hồng Thái cũ), Q. Tân Bình, Gia Định."
+D3_04,D2_01,9,4,Trần Thị Thơm,Bà Phán Bút,Nữ,[Chưa rõ],,Ông Thông Phán thời Pháp thuộc (Bút) ở Hà Nội [vợ hai],"Lấy làm hai một ông Thông Phán thời Pháp thuộc ở Hà Nội. Cả gia đình sinh sống tại Hà Nội từ trước tới nay. Sinh hạ 2 trai, 3 gái (họ Đinh)."
+D3_05,D2_02,9,1,Trần Văn Nhỡ,,Nam,[Chưa rõ],,[Chưa rõ],Con trai Ông Trần Văn Đức (Thái Nguyên).
+D3_06,D2_02,9,2,[Chưa rõ tên húy - Bà Tĩn],Bà Tĩn,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Ông Trần Văn Đức. Lấy chồng ở Thái Nguyên.
+D3_07,D2_02,9,3,[Chưa rõ tên húy - Bà Toe],Bà Toe,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Ông Trần Văn Đức. Lấy chồng ở Thái Nguyên.
+D4_01,D3_01,10,1,Trần Văn Tư,,Nam,Mất 15-10-1981 (Tân Dậu),18-9 ÂL,[Chưa rõ],"Năm 1980 đem gia đình vào Nam làm ăn tại ấp Cát Tiên, xã Phù Mỹ, tỉnh Lâm Đồng. Mộ chôn tại nghĩa trang Bình Hưng Hòa (Bà Quẹo)."
+D4_02,D3_01,10,2,Trần Văn Mùi,,Nam,[Chưa rõ],,[Chưa rõ],Con trai thứ hai Ông Trần Văn Tâm.
+D4_03,D3_01,10,3,Trần Văn Tị,,Nam,[Chưa rõ],,[Chưa rõ],Con trai thứ ba Ông Trần Văn Tâm.
+D4_04,D3_01,10,4,Trần Thị Toán,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Ông Trần Văn Tâm.
+D4_05,D3_01,10,5,Trần Thị Ngắn,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Ông Trần Văn Tâm.
+D4_06,D3_02,10,1,Trần Văn Mậu,,Nam,Mất năm 1981,,[Chưa rõ],"Hoạt động Cách Mạng, gia nhập Đảng Cộng Sản, làm Thương Nghiệp tỉnh Đồng Nai. Đem gia đình vô Nam làm ăn ở xã Tân Hiệp, Biên Hòa, Đồng Nai."
+D4_07,D3_02,10,2,[Chưa rõ tên - Con gái ông Binh Chí],,Nữ,[Chưa rõ],,[Chưa rõ],Gia phả gốc ghi không biết tên.
+D4_08,D3_03,10,1,Trần Huynh Điệp,,Nam,[Chưa rõ],,Nguyễn Thục Lương (Dược sĩ),"Học Thủ Đức, Đại Úy chế độ cũ. Học tập cải tạo về, đi chương trình HO 5 sang Hoa Kỳ tháng 11/1990. Sinh hạ 4 con: Trần Nguyên Quân, Trần Nguyên Bình, Trần Giao Ly, Trần Thu Giang."
+D4_09,D3_03,10,2,Trần Thị Tuyết,Dâng,Nữ,[Chưa rõ],,Trần Đình Thử,"Sinh 4 trai, 3 gái. Đi đoàn tụ với chồng bên Úc Đại Lợi năm 1991."
+D4_10,D3_04,10,1,Đinh Văn Tiệp,,Nam,[Chưa rõ],,[Chưa rõ],Con trai Bà Trần Thị Thơm (Bà Phán Bút). Sống tại Hà Nội.
+D4_11,D3_04,10,2,Đinh Văn Liễn,,Nam,[Chưa rõ],,[Chưa rõ],Con trai Bà Trần Thị Thơm (Bà Phán Bút). Sống tại Hà Nội.
+D4_12,D3_04,10,3,Đinh Thị Mão,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Bà Trần Thị Thơm (Bà Phán Bút). Sống tại Hà Nội.
+D4_13,D3_04,10,4,Đinh Thị Điểm,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Bà Trần Thị Thơm (Bà Phán Bút). Sống tại Hà Nội.
+D4_14,D3_04,10,5,Đinh Thị Chỉnh,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Bà Trần Thị Thơm (Bà Phán Bút). Sống tại Hà Nội.
+D5_01,D4_08,11,1,Trần Nguyên Quân,,Nam [?],[Chưa rõ],,,Con ông Trần Huynh Điệp & bà Nguyễn Thục Lương. Sang Hoa Kỳ năm 1990 (HO 5).
+D5_02,D4_08,11,2,Trần Nguyên Bình,,Nam [?],[Chưa rõ],,,Con ông Trần Huynh Điệp & bà Nguyễn Thục Lương. Sang Hoa Kỳ năm 1990 (HO 5).
+D5_03,D4_08,11,3,Trần Giao Ly,,Nữ [?],[Chưa rõ],,,Con ông Trần Huynh Điệp & bà Nguyễn Thục Lương. Sang Hoa Kỳ năm 1990 (HO 5).
+D5_04,D4_08,11,4,Trần Thu Giang,,Nữ [?],[Chưa rõ],,,Con ông Trần Huynh Điệp & bà Nguyễn Thục Lương. Sang Hoa Kỳ năm 1990 (HO 5).
+D1_02,T6_01,7,2,Trần Duy Huề,Cụ Cựu Huế,Nam,Mất sớm (không rõ năm),15-1 ÂL (giỗ Hậu),[Chưa rõ tên vợ],"Chi Cụ Bà Hai (tr.13). Làm Lý Trưởng, có công khai khẩn làng Sĩ Hội, cúng nhiều ruộng đất làm Đền và Nhà Thờ. Theo đạo Thiên Chúa Giáo. Mộ phần cải táng tại lăng họ Trần (gần mộ Cô Đống cũ), thôn Sĩ Lâm Nam, Nghĩa Hùng, Nghĩa Hưng, Nam Định."
+D1_03,T6_01,7,3,Trần Duy Thuần,Cụ Bá Mục,Nam,Thọ 37 tuổi (năm mất không rõ),16-2 ÂL,"[Chưa rõ tên vợ - mất 9-7 ÂL, thọ ngoài 70]","Chi Cụ Bà Hai (tr.14). Làm Lý Trưởng, Cửu Phẩm bá hộ. Theo đạo Thiên Chúa Giáo. Mộ cải táng tại lăng họ Trần, nghĩa trang thôn Văn Giáo, Nghĩa Hùng, Nghĩa Hưng, Nam Định. Vợ di cư vào Nam 1954, mộ tại Tân Mai, Biên Hòa."
+D1_04,T6_01,7,4,Trần Duy Thuận,,Nam,Mất lúc 24 tuổi (chưa lập gia đình),9-6 ÂL,,"Chi Cụ Bà Hai (tr.18). Chết lúc mới 24 tuổi, chưa lập gia đình."
+D2_03,D1_02,8,1,Trần Duy Lợi,Cụ Tổng Lợi,Nam,Thọ 76 tuổi; mất 3-12 Kỷ Hợi,3-12 ÂL,[Chưa rõ tên vợ - mất ngoài Bắc],"Làm Phó Tổng. Di cư vào Nam 1954. Mộ chôn tại xã Bùi Môn, huyện Hóc Môn, tỉnh Gia Định. Sinh 3 trai, 2 gái."
+D2_04,D1_02,8,2,Trần Thị Thiệp,,Nữ,Mất lúc còn ít tuổi,,,"Con gái Cụ Trần Duy Huề. Mất lúc còn ít tuổi; mộ cải táng tại lăng họ Trần, thôn Sĩ Lâm Nam, Nghĩa Hùng, Nghĩa Hưng."
+D3_08,D2_03,9,1,Trần Duy Cương,Ông Hội Cương,Nam,Mất 4-8-1987,10-7 ÂL,Trần Thị Hít (con Cụ Cai Khoa),"Làm Phó Hội rồi Xã Ủy. Mộ tại xã Bùi Môn, Hóc Môn, Gia Định. Vợ mất tại Phát Diệm, mộ tại lăng họ Trần, thôn Văn Giáo. Sinh 3 trai, 4 gái."
+D3_09,D2_03,9,2,Trần Duy Khắc,Lưu,Nam,[Chưa rõ],,Lại Thị Tuyết (con Cụ Cai Vịnh),"Làm ăn tại Tân Mai, Biên Hòa. Sinh 2 trai, 4 gái."
+D3_10,D2_03,9,3,Trần Duy Thặng,,Nam,[Chưa rõ],,[Chưa rõ],"Di cư vào Nam 1954. Sinh 2 trai, 1 gái: Trần Duy Thắng, Trần Duy Tiễn, Trần Thị Nguyệt Ánh."
+D3_11,D2_03,9,4,Trần Thị Sen,,Nữ,Mất ngoài 60 tuổi,,Nguyễn Thế Nghiệp (con Cụ Chánh Tổng Mùi),"Di cư vào Nam 1954. Mộ tại xã Lạc Quang, Hóc Môn, Gia Định. Sinh 2 trai, 1 gái: Nguyễn Hữu Diệp, Nguyễn Hữu Chi, Nguyễn Thị Điệp."
+D3_12,D2_03,9,5,Trần Thị Nhị,,Nữ,"Mất 30-7-1960 (Canh Tý), ngoài 40 tuổi",7-6 ÂL,Vũ Ngọc Ngoạn (con Cụ Chánh Tổng Tiềng),"Di cư vào Nam 1954. Mộ cải táng tại xã Lạc Quang, Hóc Môn, Gia Định. Sinh 3 trai, 3 gái: Vũ Ngọc Cới, Vũ Ngọc Kha, Vũ Ngọc Nghiêm, Vũ Thị Huệ, Vũ Thị Hoa, Vũ Thị Đào."
+D2_05,D1_03,8,1,Trần Duy Qui,Cụ Cựu Qui,Nam,Thọ 49 tuổi,6-6 ÂL,Trần Thị Cúc (mất 21-12-1987 / 1-11 Đinh Mão),"Làm Lý Trưởng. Mộ tại lăng họ Trần, nghĩa trang thôn Văn Giáo. Không có con ruột, nuôi con trai Trần Hữu Nghị và con gái nuôi Trần Thị Thi."
+D2_06,D1_03,8,2,Trần Duy Long,Cụ Chánh Rồng,Nam,Thọ 59 tuổi,5-8 ÂL,Đào Thị Sự (mất 10-1-1990 / Canh Ngọ tại Hoa Kỳ),"Chánh Hội thời Pháp, Xã Ủy. Di cư 1954, mộ tại Tân Mai, Biên Hòa. Sinh 6 trai, 3 gái: Thiệu, Thiều, Chiểu, Siêu, Mạnh, Thượng, Nga, Yến, Uyên."
+D2_07,D1_03,8,3,Trần Duy Phượng,Ông Lý Phượng,Nam,"Mất 1944, thọ 37 tuổi",24-9 ÂL,1. Trần Thị Điệp (mất 9-2 ÂL); 2. Trần Thị Nhân,"Chưởng Bạ, Lý Trưởng làng Sĩ Hội. Hy sinh năm 1944 do máy bay Mỹ oanh kích lầm tàu hàng. Sinh 3 trai, 2 gái (Hoàng, Phong, Minh Nguyệt, Ánh Tuyết...)."
+D2_08,D1_03,8,4,Trần Thị Lan,,Nữ,[Chưa rõ],,Ông Viêm (Ông Cai Viêm),"Lấy chồng vùng Thạch Bi, Ngoại Vối, Trực Ninh, Nam Định. Sinh 1 trai (Đàm), 2 gái (Nhung, Vóc)."
+D2_09,D1_03,8,5,Trần Thị Vát,,Nữ,[Chưa rõ],1-2 ÂL,Đào Văn Giản (mất 3-5 ÂL),"Di cư 1954. Mộ hai cụ tại Tân Mai, Biên Hòa. Sinh 3 trai, 4 gái (Thông, Hai, Đạo, Vuông, Cậy, Mến, Đỏ)."
+D3_13,D2_06,9,1,Trần Duy Thiệu,,Nam,Thọ 25 tuổi,3-6 ÂL,Bà Hồng (sau tái giá với Ông Song),"Có khiếu âm nhạc. Mộ tại lăng họ Trần, thôn Văn Giáo. Sinh 1 gái: Trần Thị Vân."
+D3_14,D2_06,9,2,Trần Quang Thiều,,Nam,[Chưa rõ],,Ngô Thị Hải,"Đại Úy Công Binh chế độ cũ. Di tản sang Hoa Kỳ 1975. Sinh 4 con: Thọ, Thuận, Hân, Lisa Thuy Vi Trần."
+D3_15,D2_06,9,3,Trần Minh Chiểu,,Nam,[Chưa rõ],,Lý Thị Tuyết,"Đại Úy Bộ Binh chế độ cũ. Di tản sang Hoa Kỳ 1975. Sinh 3 con: Quân, Quan, Chi."
+D3_16,D2_07,9,1,Trần Duy Hoàng,,Nam,[Chưa rõ],,Nguyễn Thị Kim Dung,"Di cư 1954, sống tại 476/12 E Lê Văn Sĩ, Q.3, Sài Gòn. Sinh 4 con: Huy, Hiếu, Hiến, Linh."
+D3_17,D2_07,9,2,Trần Duy Phong,Ông Quyền,Nam,[Chưa rõ],,1. Vũ Thị Loan (mất 23-3-1987); 2. Nguyễn Thị Chên,Đại Úy Pháo Binh Nhảy Dù. Đi HO sang Hoa Kỳ 1991. Sinh Trần Vũ Ngọc Thúy và Trần Kim Nancy.
+D3_18,D2_07,9,3,Trần Thị Minh Nguyệt,,Nữ,[Chưa rõ],,Vũ Quang Nghinh,"Đi chương trình HO 6 sang Hoa Kỳ 23-5-1991. Sinh 5 trai, 5 gái."
+D3_19,D2_07,9,4,Trần Thị Ánh Tuyết,,Nữ,[Chưa rõ],,1. Ninh Thế Duật (mất 1979); 2. Nguyễn Huy Khôi,"Con bà kế Trần Thị Nhân. Vượt biên sang Hoa Kỳ, sinh 2 con: Ninh Thế Duy, Ninh Thế Bảo Vân."
+D1_05,T6_01,7,5,Trần Văn Việt,,Nam,"Mất 15-10-1904 (Giáp Thìn), thọ 37 tuổi",15-10 ÂL,Phan Thị Năm (mất 63 tuổi; 28-7 ÂL),"Chi Cụ Bà Ba (tr.19). Chánh bát phẩm xuất đội. Mộ cải táng tại Nam Nội, Trực Ninh. Vợ tiết hạnh, mộ tại lăng họ Trần, Sỹ Lâm Nam. Sinh 3 trai, 1 gái."
+D1_06,T6_01,7,6,Bà Phó Hạnh [?],Bà Phó Hạnh,Nữ,[Chưa rõ],,"[Chưa rõ - mạn Qui Đề, Nam Trực]","Không rõ tên tục. Sinh hạ Bà Chánh Tập, Ông Ngo, Ông Rược."
+D1_07,T6_01,7,7,Bà Đội Vọng [?],Bà Đội Vọng,Nữ,[Chưa rõ],,[Chưa rõ - tỉnh Kiến An],Không rõ tên tục. Theo thân phụ tác giả chỉ nghe tin làm ăn sinh sống tại tỉnh Kiến An.
+D2_10,D1_05,8,1,Trần Văn Chính,,Nam,Thọ 59 tuổi; mất 18-4 Ất Mùi (1955),18-4 ÂL,1. Đoàn Thị Lượt (mất 30-6-1979); 2. Đoàn Thị Ất (mất 2-12-1988),"Phó Quản, Tứ phẩm văn giai, Hồng lô thiếu khanh, Thiếu Úy Bảo An Đoàn. Hỏa táng cốt để tại Chùa Thích Ca Tự (Chùa Sư Nữ), Q.3. Sinh Lịch, Giám, Thành, Nội, Oanh."
+D2_11,D1_05,8,2,Trần Văn Trung,Cụ Bá Trung,Nam,Thọ 88 tuổi; mất 1986 (Bính Dần),17-5 ÂL,"1. Bà Cả (Đồng Thị Tần, mất 1988); 2. Bà Hai (Trần Thị Thìn); 3. Bà Ba (Đổng Thị Bùng)","Hộ Lại, Phó Lý, Lý Trưởng, Cửu phẩm bá hộ. Mộ tại lăng họ Trần, thôn Sĩ Lâm Nam. Sinh 3 trai, 10 gái (gồm Nụ, Lụa, Nái, Tơ, Trinh, Oánh, Hùng, Dũng, Mân, Mơ...)."
+D2_12,D1_05,8,3,Trần Văn Hoàn,Cụ Bá Hoàn,Nam,Sinh 15-8-1904 (Giáp Thìn); mất 14-6-1983 (Quí Hợi),4-5 ÂL,"Trần Thị Sen (pháp danh Diệu Tủ, mất 11-1-1985)","Lý Trưởng làng Sĩ Hội, Chủ Tịch UBKCHC liên xã Việt Hùng. Thân phụ tác giả Trần Ngọc Liễn. Cốt để tại Chùa Thích Ca Tự. Sinh 4 con: Liễn, Cửu, Liên, Hương."
+D2_13,D1_05,8,4,Trần Thị Nhài,,Nữ,Thọ 86 tuổi; mất 12-11-1988 (Mậu Thìn),12-11 ÂL,Nguyễn Văn Tòng (mất 37 tuổi),"Buôn bán tại Chợ Điểm, Ân Phú, Nghĩa Hải. Sinh 3 trai, 3 gái: Cầm, Kỳ, Thi, Hợi, Hội, Nhung."
+D3_20,D2_10,9,1,Trần Quốc Lịch,,Nam,Sinh 1937 (Đinh Sửu),,Nguyễn Thị Xuân Hương (còn 2 nhân tình),"Chuẩn Tướng VNCH, Tư lệnh Sư đoàn 5 BB. Đi HO 9 sang Hoa Kỳ 1991. Sinh 5 con chính thức và 2 con riêng."
+D3_21,D2_10,9,2,Trần Quốc Giám,Ông Lãm,Nam,[Chưa rõ],,Phạm Khánh Thịnh,"Cử nhân Sử Địa, giáo dục. Đi O.D.P. sang Hoa Kỳ 5-1990. Sinh 3 con: Khôi, Thanh Thanh, Hồng Hạnh."
+D3_22,D2_10,9,3,Trần Thị Thành,,Nữ,[Chưa rõ],,Phạm Minh Giao,"Đi O.D.P. sang Hoa Kỳ 1986. Sinh 3 trai, 3 gái."
+D3_23,D2_10,9,4,Trần Thị Nội,,Nữ,[Chưa rõ],,Nguyễn Văn Yến,"Di cư 1954, đi O.D.P. sang Hoa Kỳ 1985. Sinh 3 trai, 5 gái."
+D3_24,D2_10,9,5,Trần Thị Kim Oanh,,Nữ,[Chưa rõ],,Nguyễn Quang Hùng,"Cử nhân sư phạm. Đi O.D.P. sang Illinois, Hoa Kỳ đầu 1991. Sinh 2 con: Huy, Thảo."
+D3_25,D2_11,9,1,Trần Khắc Trinh,,Nam,Sinh 1937 (Đinh Sửu),,Đỗ Thúy Hồng,"Chuẩn Úy, Sĩ quan Thủ quỹ Trung đoàn 43. Vượt biên sang Hoa Kỳ; có công tái xây dựng Từ đường Sĩ Hội (7-1992). Sinh 7 con."
+D3_26,D2_11,9,2,Trần Ngọc Oánh,,Nam,[Chưa rõ],,"1. Bà Cả (Trần Thị Ngoạt, mất 6-6-1989); 2. Bà Hai (Phạm Thị Mùa)","Làm nông tại thôn Sĩ Hội. Sinh 9 con (6 trai, 3 gái) với Bà Cả Trần Thị Ngoạt và 1 con trai (Trần Duy Tịnh) với Bà Hai Phạm Thị Mùa. Quy ước sắp xếp: nam trước, nữ sau."
+D3_27,D2_11,9,3,Trần Văn Hùng,,Nam,[Chưa rõ],,1. Bà Cả [Chưa rõ tên]; 2. Bà Hai (Lại Thị Liệu),"Sinh sống tại làng Sĩ Hội. Sinh 4 gái với vợ đầu, 4 trai với vợ kế."
+D3_28,D2_11,9,4,Trần Minh Dũng,,Nam,[Chưa rõ],,Trần Thị Liên,"Đi Bộ đội vượt Trường Sơn. Sinh 2 trai, 3 gái."
+D3_29,D2_12,9,1,Trần Ngọc Liễn,Giáo Sĩ Hội / Ba Xạo,Nam,Sinh 24-7-1926 (Bính Dần),,"Vũ Thị Tẻo (mất 1-8-1993, thọ 68)","Tác giả tập Gia Phả này. Đi O.D.P. sang Calgary, Canada 2-12-1991. Sinh 6 con: Thích, Ngọc, Ngà, Liêm, Thoa, Thảo."
+D3_30,D2_12,9,2,Trần Ngọc Cửu,,Nam,Sinh 10-6-1942 (Nhâm Ngọ),,1. Nguyễn Thị Huệ (ly dị); 2. Nguyễn Thị Bảo Lộc,"Đại Úy trừ bị Quân nhu. Đi H.O.20 sang California, Hoa Kỳ cuối 1993. Sinh 4 trai."
+D3_31,D2_12,9,3,Trần Thị Kim Liên,,Nữ,Sinh 1930 (Canh Ngọ),,Nguyễn Quốc Ân,"Di cư 1954, đi O.D.P. sang Hoa Kỳ 1993. Sinh 2 trai, 4 gái."
+D3_32,D2_12,9,4,Trần Thị Hương,,Nữ,Sinh 1936 (Bính Tý); mất 33 tuổi,17-7 ÂL,Trần Văn Rương (mất 34 tuổi; 19-3 ÂL),"Mộ cải táng tại nghĩa địa thôn Sĩ Lâm Đông. Sinh 3 trai, 2 gái."
+D3_33,D2_11,9,5,Trần Thị Nụ,,Nữ,[Chưa rõ],,Phạm Văn Phướn,Con gái Cụ Trần Văn Trung (Bà Cả Đồng Thị Tần). Nhà chồng họ Phạm (Phạm Văn Phướn). Sinh 5 con.
+D3_34,D2_11,9,6,Trần Thị Lụa,,Nữ,[Chưa rõ],,Vũ Đình Phức,Con gái Cụ Trần Văn Trung (Bà Cả Đồng Thị Tần). Nhà chồng họ Vũ (Vũ Đình Phức). Sinh 6 con.
+D3_35,D2_11,9,7,Trần Thị Nái,,Nữ,[Chưa rõ],,Trần Văn Kỷ,Con gái Cụ Trần Văn Trung (Bà Cả Đồng Thị Tần). Nhà chồng họ Trần (Trần Văn Kỷ). Sinh 2 con.
+D3_36,D2_11,9,8,Trần Thị Tơ,Trần Thị Từ [?],Nữ,[Chưa rõ - mất sớm do chết đuối],,,Con gái Cụ Trần Văn Trung (Bà Cả Đồng Thị Tần). Ghi chú bị chết đuối.
+D3_37,D2_11,9,9,Trần Thị Đào,,Nữ,[Chưa rõ],,Phạm Văn Chiều,Con gái Cụ Trần Văn Trung (Bà Hai Trần Thị Thìn). Nhà chồng họ Phạm (Phạm Văn Chiều). Sinh 6 con.
+D3_38,D2_11,9,10,Trần Thị Mân,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Cụ Trần Văn Trung (Bà Hai Trần Thị Thìn). Sinh 3 con.
+D3_39,D2_11,9,11,Trần Thị Mơ,,Nữ,[Chưa rõ],,[Chưa rõ],Con gái Cụ Trần Văn Trung (Bà Hai Trần Thị Thìn). Sinh 4 con.
+D4_15,D3_25,10,1,Trần Khắc Tuấn Khải,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 1 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng.
+D4_16,D3_25,10,2,Trần Khắc Định,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 2 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng.
+D4_17,D3_25,10,3,Trần Khắc Đạt,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 3 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng.
+D4_18,D3_25,10,4,Trần Thúy Thuận,,Nữ,[Chưa rõ],,[Chưa rõ],"Con thứ 4 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng. Sinh 2 con: Duy, Hòa (Đời 11)."
+D4_19,D3_25,10,5,Trần Thúy Thoa,,Nữ,[Chưa rõ],,[Chưa rõ],"Con thứ 5 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng. Sinh 2 con: Vân, Đạt (Đời 11)."
+D4_20,D3_25,10,6,Trần Thị Vân Trang,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 6 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng.
+D4_21,D3_25,10,7,Trần Thị Bích Lan,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 7 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng. Có con tên Vũ (Đời 11).
+D4_22,D3_26,10,1,Trần Văn Thái,,Nam,[Chưa rõ],,Đỗ Thị Oanh,"Con thứ 1 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 con gái: Trần Thị Minh, Trần Thị Dịu."
+D4_23,D3_26,10,2,Trần Văn Hồng,Trần Đình Hồng (theo gia phả gốc),Nam,[Chưa rõ],,Lưu Thị Ngọc,"Con thứ 2 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Thân phụ người lập bảng. Sinh 2 con trai: Trần Văn Phú, Trần Văn Toàn."
+D4_24,D3_26,10,3,Trần Văn Dương,Trần Xuân Dương (theo gia phả gốc),Nam,[Chưa rõ],,Trần Thị Nhung,"Con thứ 3 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 1 trai (Trần Văn Đương), 1 gái (Trần Thị Nhường)."
+D4_25,D3_26,10,4,Trần Ngọc Hướng,Trần Văn Hướng [?],Nam,[Chưa rõ],,Lại Thị Ngoãn,"Con thứ 4 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lưu ý đối chiếu tên đệm (Ngọc/Văn). Sinh 1 trai (Trần Văn Hoan), 2 gái (Trần Thị Hoài, Trần Thị Hương)."
+D4_26,D3_26,10,5,Trần Văn Đông,,Nam,[Chưa rõ],,Trần Thị Hường,"Con thứ 5 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 trai (Trần Duy Lượng, Trần Ngọc Duy), 2 gái (Trần Thị Hạnh, Trần Thị Xuân)."
+D4_27,D3_26,10,6,Trần Ngọc Thạch,Trần Ngọc Thạnh [?],Nam,[Chưa rõ],,T Thị Tâm [Chưa rõ họ đầy đủ],"Con thứ 6 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lưu ý đối chiếu tên (Thạch/Thạnh). Sinh 1 trai (Trần Ngọc Vũ), 1 gái (Trần Thị Linh)."
+D4_28,D3_26,10,7,Trần Thị Nhâm,,Nữ,[Chưa rõ],,[Đã ly hôn chồng - Chưa rõ tên],"Con thứ 7 (gái đầu) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt (sắp xếp nam trước, nữ sau nên sau chú Thạch). Sinh 1 trai (Trần Văn Toản), 1 gái (Trần Thị Nhãn)."
+D4_29,D3_26,10,8,Trần Thị Bích,,Nữ,[Chưa rõ],,Nguyễn Văn Đại,"Con thứ 8 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 con trai: Nguyễn Văn Khá, Nguyễn Văn Huỳnh."
+D4_30,D3_26,10,9,Trần Thị Nguyệt,,Nữ,[Chưa rõ],,Nguyễn Văn Thuận,Con thứ 9 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Có 2 con trai đang cập nhật.
+D4_31,D3_26,10,10,Trần Duy Tịnh,Trần Văn Tịnh (theo gia phả gốc),Nam,[Chưa rõ],,Đỗ Thị Yến,Con thứ 10 (con trai Bà Hai Phạm Thị Mùa). Có 1 con đang cập nhật.
+D4_32,D3_27,10,1,Trần Thị Huyền,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 1 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
+D4_33,D3_27,10,2,Trần Thị Hằng,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 2 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
+D4_34,D3_27,10,3,Trần Thị Thảo,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 3 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
+D4_35,D3_27,10,4,Trần Thị Yến,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 4 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
+D4_36,D3_27,10,5,Trần Văn Bưởng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 5 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
+D4_37,D3_27,10,6,Trần Hữu Kiên,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 6 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
+D4_38,D3_27,10,7,Trần Văn Bắc,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bình],,[Chưa rõ],Con thứ 7 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu). Sinh đôi với Trần Văn Bình.
+D4_39,D3_27,10,8,Trần Văn Bình,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bắc],,[Chưa rõ],Con thứ 8 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu). Sinh đôi với Trần Văn Bắc.
+D4_40,D3_28,10,1,Trần Văn Sửu,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 1 ông Trần Minh Dũng & bà Trần Thị Liên.
+D4_41,D3_28,10,2,Trần Văn Trọng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 2 ông Trần Minh Dũng & bà Trần Thị Liên.
+D4_42,D3_28,10,3,Trần Thị Huyền,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 3 ông Trần Minh Dũng & bà Trần Thị Liên.
+D4_43,D3_28,10,4,Trần Thị Cúc,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 4 ông Trần Minh Dũng & bà Trần Thị Liên.
+D4_44,D3_28,10,5,Trần Thị Thắng,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 5 ông Trần Minh Dũng & bà Trần Thị Liên.
+D5_05,D4_18,11,1,Duy [?],,Nam [?],[Chưa rõ],,,Con thứ 1 bà Trần Thúy Thuận (họ cha chưa rõ trong gia phả).
+D5_06,D4_18,11,2,Hòa [?],,[Chưa rõ],[Chưa rõ],,,Con thứ 2 bà Trần Thúy Thuận (họ cha chưa rõ trong gia phả).
+D5_07,D4_19,11,1,Vân [?],,Nữ [?],[Chưa rõ],,,Con thứ 1 bà Trần Thúy Thoa (họ cha chưa rõ trong gia phả).
+D5_08,D4_19,11,2,Đạt [?],,Nam [?],[Chưa rõ],,,Con thứ 2 bà Trần Thúy Thoa (họ cha chưa rõ trong gia phả).
+D5_09,D4_21,11,1,Vũ [?],,Nam [?],[Chưa rõ],,,Con bà Trần Thị Bích Lan (họ cha chưa rõ trong gia phả).
+D5_10,D4_22,11,1,Trần Thị Minh,,Nữ,[Chưa rõ],,,Con thứ 1 ông Trần Văn Thái & bà Đỗ Thị Oanh.
+D5_11,D4_22,11,2,Trần Thị Dịu,,Nữ,[Chưa rõ],,,Con thứ 2 ông Trần Văn Thái & bà Đỗ Thị Oanh.
+D5_12,D4_23,11,1,Trần Văn Phú,,Nam,[Chưa rõ],,,Con thứ 1 ông Trần Văn Hồng & bà Lưu Thị Ngọc.
+D5_13,D4_23,11,2,Trần Văn Toàn,,Nam,[Chưa rõ],,,Con thứ 2 ông Trần Văn Hồng & bà Lưu Thị Ngọc (người lập bảng).
+D5_14,D4_24,11,1,Trần Văn Đương,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Văn Dương & bà Trần Thị Nhung.
+D5_15,D4_24,11,2,Trần Thị Nhường,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Văn Dương & bà Trần Thị Nhung.
+D5_16,D4_25,11,1,Trần Văn Hoan,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
+D5_17,D4_25,11,2,Trần Thị Hoài,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
+D5_18,D4_25,11,3,Trần Thị Hương,,Nữ,[Chưa rõ],,,Con thứ 3 (gái) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
+D5_19,D4_26,11,1,Trần Duy Lượng,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Văn Đông & bà Trần Thị Hường.
+D5_20,D4_26,11,2,Trần Ngọc Duy,,Nam,[Chưa rõ],,,Con thứ 2 (trai) ông Trần Văn Đông & bà Trần Thị Hường.
+D5_21,D4_26,11,3,Trần Thị Hạnh,,Nữ,[Chưa rõ],,,Con thứ 3 (gái) ông Trần Văn Đông & bà Trần Thị Hường.
+D5_22,D4_26,11,4,Trần Thị Xuân,,Nữ,[Chưa rõ],,,Con thứ 4 (gái) ông Trần Văn Đông & bà Trần Thị Hường.
+D5_23,D4_27,11,1,Trần Ngọc Vũ,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Ngọc Thạch & bà T Thị Tâm.
+D5_24,D4_27,11,2,Trần Thị Linh,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Thạch & bà T Thị Tâm.
+D5_25,D4_28,11,1,Trần Văn Toản,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Trần Thị Nhâm.
+D5_26,D4_28,11,2,Trần Thị Nhãn,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) bà Trần Thị Nhâm.
+D5_27,D4_29,11,1,Nguyễn Văn Khá,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
+D5_28,D4_29,11,2,Nguyễn Văn Huỳnh,,Nam,[Chưa rõ],,,Con thứ 2 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
+D5_29,D4_30,11,1,[Đang cập nhật - Con trai 1],,Nam,[Chưa rõ],,,Con trai thứ 1 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
+D5_30,D4_30,11,2,[Đang cập nhật - Con trai 2],,Nam,[Chưa rõ],,,Con trai thứ 2 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
+D5_31,D4_31,11,1,[Đang cập nhật - Con chú Tịnh],,[Chưa rõ],[Chưa rõ],,,Con ông Trần Duy Tịnh & bà Đỗ Thị Yến.
