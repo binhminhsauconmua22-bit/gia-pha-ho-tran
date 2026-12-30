@@ -447,16 +447,16 @@
       'alias', 'gender', 'birth_death', 'death_anniv', 'spouse', 'bio'
     ];
     const INTRO_KEY = 'giapha_tran_intro_v3';
-    const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v3';
+    const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v4';
     const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
     const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
     const DEFAULT_PIN = '1992';
     const DEFAULT_INTRO =
       'Tôn kính tổ tiên, đoàn kết nội tộc, hiếu học trọng nghĩa, giữ gìn nề nếp gia phong Dòng Họ Trần.';
     const DEFAULT_INTRO_STYLE = {
-      font: 'Georgia, "Times New Roman", serif',
+      font: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
       size: '19px',
-      weight: '400',
+      weight: '600',
       tone: '#2b1d14'
     };
 
@@ -476,20 +476,20 @@
         .replace(/"/g, '&quot;');
     }
 
-   function normalizeIntroText(raw) {
-  return String(raw ?? '')
-    .replace(/^\uFEFF/, '')
-    .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
-    .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]+([,.;:!?…])/g, '$1')
-    .replace(/([([{“‘])[ \t]+/g, '$1')
-    .replace(/[ \t]+([)\]}”’])/g, '$1')
-    .replace(/[ \t]{2,}/g, ' ')
-    .replace(/\n[ \t]+\n/g, '\n\n')
-    .replace(/\n[ \t]+/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
+    function normalizeIntroText(raw) {
+      return String(raw ?? '')
+        .replace(/^\uFEFF/, '')
+        .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[ \t]+([,.;:!?…])/g, '$1')
+        .replace(/([([{“‘])[ \t]+/g, '$1')
+        .replace(/[ \t]+([)\]}”’])/g, '$1')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n[ \t]+\n/g, '\n\n')
+        .replace(/\n[ \t]+/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
 
     function renderIntroParagraphs(text) {
       const display = document.getElementById('introDisplay');
