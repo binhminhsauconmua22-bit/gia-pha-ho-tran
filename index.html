@@ -219,25 +219,24 @@
 
     /* Tab Giới thiệu: chế độ đọc căn giữa */
     .intro-reader {
-      max-width: 760px;
+      max-width: 780px;
       margin: 18px auto 8px;
-      padding: 36px 32px;
+      padding: 36px 34px;
       background: linear-gradient(180deg, #fffdf9 0%, #faf4e8 100%);
       border: 1px solid #d7c5a5;
       border-radius: 14px;
       box-shadow: inset 0 0 0 4px #fffdf9, inset 0 0 0 5px #e6d8be;
       text-align: center;
     }
-    .intro-ornament {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      color: #8b5a2b;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
     .intro-display {
-      white-space: pre-line;
       word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .intro-display p {
+      margin: 0 0 14px;
+    }
+    .intro-display p:last-child {
+      margin-bottom: 0;
     }
     .intro-editor-wrap {
       max-width: 860px;
@@ -357,7 +356,6 @@
       </div>
 
       <article id="introReader" class="intro-reader">
-        <div class="intro-ornament">❖ GIA HUẤN DÒNG HỌ TRẦN ❖</div>
         <div id="introDisplay" class="intro-display"></div>
       </article>
 
@@ -448,8 +446,8 @@
       'id', 'parent_id', 'generation', 'order', 'name',
       'alias', 'gender', 'birth_death', 'death_anniv', 'spouse', 'bio'
     ];
-    const INTRO_KEY = 'giapha_tran_intro_v2';
-    const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v2';
+    const INTRO_KEY = 'giapha_tran_intro_v3';
+    const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v3';
     const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
     const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
     const DEFAULT_PIN = '1992';
@@ -476,6 +474,35 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function normalizeIntroText(raw) {
+      return String(raw ?? '')
+        .replace(/^\uFEFF/, '')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[ \t]+([,.;:!?…])/g, '$1')
+        .replace(/([([{“‘])[ \t]+/g, '$1')
+        .replace(/[ \t]+([)\]}”’])/g, '$1')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n[ \t]+/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function renderIntroParagraphs(text) {
+      const display = document.getElementById('introDisplay');
+      const normalized = normalizeIntroText(text);
+      const blocks = normalized
+        ? normalized.split(/\n{2,}/)
+        : [DEFAULT_INTRO];
+
+      display.innerHTML = blocks
+        .map(block => {
+          const lines = block.split('\n').map(line => esc(line.trim())).filter(Boolean);
+          return `<p>${lines.join('<br>')}</p>`;
+        })
+        .join('');
+      return normalized;
     }
 
     function formatBirthDeath(val) {
@@ -542,18 +569,17 @@
     }
 
     async function loadIntroFromFile() {
-      const display = document.getElementById('introDisplay');
       const editor = document.getElementById('introEditor');
       const status = document.getElementById('introStatus');
 
-      let text = localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO;
+      let text = normalizeIntroText(localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO);
       let sourceNote = 'Đang dùng bản lưu tạm trên trình duyệt.';
 
       try {
         const res = await fetch('./intro.txt', { cache: 'no-store' });
         if (res.ok) {
-          const remoteText = await res.text();
-          if (remoteText.trim().length > 0) {
+          const remoteText = normalizeIntroText(await res.text());
+          if (remoteText.length > 0) {
             text = remoteText;
             sourceNote = 'Đã đồng bộ từ tệp intro.txt (hiển thị chung cho mọi người).';
           }
@@ -563,19 +589,18 @@
       }
 
       editor.value = text;
-      display.textContent = text;
+      renderIntroParagraphs(text);
       status.innerHTML = `<span class="ok">${esc(sourceNote)}</span>`;
     }
 
     function initIntro() {
-      const display = document.getElementById('introDisplay');
       const editor = document.getElementById('introEditor');
       const pinInput = document.getElementById('introPinInput');
       const status = document.getElementById('introStatus');
 
-      const fallbackText = localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO;
+      const fallbackText = normalizeIntroText(localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO);
       editor.value = fallbackText;
-      display.textContent = fallbackText;
+      renderIntroParagraphs(fallbackText);
       pinInput.value = getStoredPin();
 
       let savedStyle = DEFAULT_INTRO_STYLE;
@@ -615,7 +640,7 @@
           localStorage.setItem(INTRO_LOCKED_KEY, '0');
           syncLockButton();
         }
-        editor.value = display.textContent;
+        editor.value = normalizeIntroText(localStorage.getItem(INTRO_KEY) ?? editor.value);
         setIntroEditMode(true);
         status.textContent = '';
       });
@@ -640,20 +665,22 @@
       });
 
       document.getElementById('btnCancelIntro').addEventListener('click', () => {
-        editor.value = display.textContent;
+        editor.value = normalizeIntroText(localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO);
+        renderIntroParagraphs(editor.value);
         setIntroEditMode(false);
         status.textContent = 'Đã hủy thay đổi.';
       });
 
       document.getElementById('btnSaveIntro').addEventListener('click', () => {
-        const text = editor.value;
+        const cleanText = normalizeIntroText(editor.value);
         const style = readStyle();
         const nextPin = (pinInput.value || '').trim() || DEFAULT_PIN;
 
-        localStorage.setItem(INTRO_KEY, text);
+        editor.value = cleanText;
+        localStorage.setItem(INTRO_KEY, cleanText);
         localStorage.setItem(INTRO_STYLE_KEY, JSON.stringify(style));
         localStorage.setItem(INTRO_PIN_KEY, nextPin);
-        display.textContent = text;
+        renderIntroParagraphs(cleanText);
         applyIntroStyle(style);
         setIntroEditMode(false);
         status.innerHTML =
@@ -671,7 +698,8 @@
       });
 
       document.getElementById('btnExportIntro').addEventListener('click', () => {
-        const blob = new Blob([display.textContent || ''], { type: 'text/plain;charset=utf-8' });
+        const exportText = normalizeIntroText(editor.value || localStorage.getItem(INTRO_KEY) || DEFAULT_INTRO);
+        const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
