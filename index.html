@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gia Phả Dòng Họ Trần - Hệ Thống Số Hóa 11 Đời</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PapaParse để phân tích CSV an toàn -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <!-- Google Fonts hỗ trợ tiếng Việt đẹp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f7f3eb',
+            'paper-card': '#fffdf9',
+            'paper-dark': '#ebe3d5',
+            ink: '#2d2621',
+            'ink-muted': '#6b5d53',
+            vermilion: '#8f2424',
+            'vermilion-light': '#b53838',
+            bronze: '#9c7838',
+            'bronze-light': '#c7a45c',
+            male: '#2c4c6e',
+            female: '#8f2447',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Nền họa tiết giấy dó nhẹ */
+    body {
+      background-color: #f7f3eb;
+      background-image: radial-gradient(#e0d6c5 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      color: #2d2621;
+      overflow-x: hidden;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ebe3d5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b5a48b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8f2424;
+    }
+
+    /* =========================================
+       CSS CHO SƠ ĐỒ CÂY GIA PHẢ (HORIZONTAL/VERTICAL)
+       ========================================= */
+    .tree-viewport {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      background-color: #fcfaf5;
+      background-image: 
+        linear-gradient(to right, rgba(156, 120, 56, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(156, 120, 56, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tree-viewport:active {
+      cursor: grabbing;
+    }
+
+    .tree-canvas {
+      transform-origin: 0 0;
+      display: inline-block;
+      padding: 60px 100px;
+      will-change: transform;
+    }
+
+    .tree ul {
+      padding-top: 28px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .tree li {
+      float: left;
+      text-align: center;
+      list-style-type: none;
+      position: relative;
+      padding: 28px 10px 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Đường nối ngang trên cùng giữa các anh em */
+    .tree li::before, .tree li::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid #b5a48b;
+      width: 50%;
+      height: 28px;
+      z-index: 1;
+    }
+    .tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid #b5a48b;
+    }
+
+    /* Bỏ đường nối nếu chỉ có 1 con */
+    .tree li:only-child::after, .tree li:only-child::before {
+      display: none;
+    }
+    .tree li:only-child {
+      padding-top: 0;
+    }
+
+    /* Bỏ đường nối bên trái của con đầu và bên phải của con cuối */
+    .tree li:first-child::before, .tree li:last-child::after {
+      border: 0 none;
+    }
+    .tree li:last-child::before {
+      border-right: 2px solid #b5a48b;
+      border-radius: 0 6px 0 0;
+    }
+    .tree li:first-child::after {
+      border-radius: 6px 0 0 0;
+    }
+
+    /* Đường nối dọc từ cha xuống hàng con */
+    .tree ul ul::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid #b5a48b;
+      width: 0;
+      height: 28px;
+      margin-left: -1px;
+      z-index: 1;
+    }
+
+    /* Gốc cây không có đường nối trên */
+    .tree > ul {
+      padding-top: 0;
+    }
+    .tree > ul > li {
+      padding-top: 0;
+    }
+    .tree > ul > li::before, .tree > ul > li::after {
+      display: none;
+    }
+
+    /* Thẻ thành viên trên cây */
+    .member-card {
+      position: relative;
+      z-index: 2;
+      width: 196px;
+      background: #fffdf9;
+      border: 1.5px solid #d4c5b0;
+      border-radius: 10px;
+      padding: 10px 12px 14px;
+      box-shadow: 0 3px 10px rgba(45, 38, 33, 0.08);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(143, 36, 36, 0.14);
+      border-color: #9c7838;
+    }
+    .member-card.gender-male {
+      border-top: 4px solid #2c4c6e;
+    }
+    .member-card.gender-female {
+      border-top: 4px solid #8f2447;
+    }
+    .member-card.is-unknown {
+      border-style: dashed;
+      background: #f5f0e6;
+      border-color: #9c8f7d;
+    }
+    .member-card.is-selected {
+      ring: 3px;
+      border-color: #8f2424;
+      box-shadow: 0 0 0 3px rgba(143, 36, 36, 0.35), 0 8px 20px rgba(143, 36, 36, 0.18);
+      background: #fff8f5;
+    }
+    .member-card.is-highlighted {
+      background: #fff6d6;
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.4);
+    }
+
+    /* Nút thu gọn / mở rộng */
+    .toggle-btn {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #8f2424;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fffdf9;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .toggle-btn:hover {
+      background: #6b1616;
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    /* Ẩn nhánh khi collapsed */
+    li.collapsed > ul {
+      display: none;
+    }
+
+    /* Tối ưu cho chế độ IN / PDF */
+    @media print {
+      header, .toolbar-area, #drawer-backdrop, #detail-drawer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .tree-viewport {
+        overflow: visible !important;
+        height: auto !important;
+        border: none !important;
+        background: #fff !important;
+      }
+      .tree-canvas {
+        transform: none !important;
+        padding: 10px !important;
+        width: 100% !important;
+      }
+      .member-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .toggle-btn {
+        display: none !important;
+      }
+      #print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 16px;
+        border-bottom: 2px solid #8f2424;
+        padding-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Tiêu đề chỉ hiển thị khi in -->
+  <div id="print-header" class="hidden">
+    <h1 class="font-serif text-2xl font-bold text-vermilion uppercase">Gia Phả Dòng Họ Trần</h1>
+    <p class="text-sm text-ink-muted">Bản in số hóa từ hệ thống Web App tĩnh</p>
+  </div>
+
+  <!-- HEADER CHÍNH -->
+  <header class="bg-vermilion text-paper shadow-md border-b-4 border-bronze sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Biểu tượng gia phả SVG -->
+        <div class="w-11 h-11 rounded-full bg-paper/15 border border-bronze-light flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-bronze-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v4M12 7c-4 0-6 2-6 5v1M12 7c4 0 6 2 6 5v1M6 13v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M12 17v4M8 21h8"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wide leading-tight">
+            Gia Phả Dòng Họ Trần
+          </h1>
+          <p id="data-source-badge" class="text-xs text-paper/80 flex items-center gap-1.5 mt-0.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-300"></span>
+            Đang hiển thị dữ liệu mẫu minh họa
+          </p>
+        </div>
+      </div>
+
+      <!-- Các nút thao tác chính ở Header -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openSourceModal()" class="px-3 py-1.5 rounded-lg bg-bronze hover:bg-bronze-light text-white text-sm font-medium shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+          Nguồn dữ liệu
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-paper/15 hover:bg-paper/25 text-paper border border-paper/30 text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+          In sơ đồ / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH CÔNG CỤ & CHUYỂN ĐỔI CHẾ ĐỘ XEM -->
+      <!-- 4 Tab Chế độ xem -->
+      <div class="inline-flex flex-wrap rounded-xl bg-paper-dark/70 p-1 self-start gap-0.5">
+        <button id="tab-tree" onclick="switchTab('tree')" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-vermilion text-paper shadow-sm cursor-pointer">
+          Sơ đồ cây
+        </button>
+        <button id="tab-intro" onclick="switchTab('intro')" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-ink-muted hover:text-ink transition cursor-pointer">
+          Giới thiệu &amp; Lời răn
+        </button>
+        <button id="tab-anniv" onclick="switchTab('anniv')" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-ink-muted hover:text-ink transition cursor-pointer">
+          Ngày giỗ âm lịch
+        </button>
+        <button id="tab-audit" onclick="switchTab('audit')" class="px-3.5 py-1.5 rounded-lg text-sm font-medium text-ink-muted hover:text-ink transition cursor-pointer flex items-center gap-1.5">
+          Kiểm tra dữ liệu
+          <span id="audit-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-600 text-white font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Tìm kiếm và Lọc theo đời -->
+      <div class="flex flex-wrap items-center gap-2.5 flex-1 lg:justify-end">
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" placeholder="Tìm tên, tên tự, mã ID..." class="w-full pl-9 pr-8 py-1.5 text-sm rounded-lg border border-paper-dark bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 transition">
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-vermilion cursor-pointer">✕</button>
+        </div>
+
+        <select id="gen-filter" class="px-3 py-1.5 text-sm rounded-lg border border-paper-dark bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 cursor-pointer">
+          <option value="all">Tất cả các đời</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHU VỰC NỘI DUNG CHÍNH -->
+  <main class="flex-1 flex flex-col relative">
+
+    <!-- 1. CHẾ ĐỘ XEM: SƠ ĐỒ CÂY -->
+    <section id="view-tree" class="flex-1 flex flex-col relative">
+      <!-- Thanh điều khiển cây nổi (Pan/Zoom/Expand/Collapse) -->
+      <div class="no-print bg-paper-card/90 backdrop-blur border-b border-paper-dark px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="expandAll()" class="px-2.5 py-1 rounded-md bg-paper hover:bg-paper-dark border border-paper-dark font-medium transition cursor-pointer">
+            Mở rộng hết
+          </button>
+          <div class="flex items-center gap-1 ml-1">
+            <span class="text-ink-muted hidden sm:inline">Thu gọn tới đời:</span>
+            <select id="collapse-level" onchange="collapseToGeneration(this.value)" class="px-2 py-1 rounded-md bg-paper border border-paper-dark text-xs cursor-pointer">
+              <option value="">Chọn đời...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-ink-muted hidden md:inline mr-2">Mẹo: Kéo chuột để di chuyển, cuộn để phóng to/nhỏ</span>
+          <button onclick="zoomBy(0.85)" title="Thu nhỏ" class="w-7 h-7 rounded-md bg-paper hover:bg-paper-dark border border-paper-dark font-bold cursor-pointer">−</button>
+          <span id="zoom-label" class="w-12 text-center font-mono text-xs font-semibold">100%</span>
+          <button onclick="zoomBy(1.18)" title="Phóng to" class="w-7 h-7 rounded-md bg-paper hover:bg-paper-dark border border-paper-dark font-bold cursor-pointer">+</button>
+          <button onclick="resetView()" class="px-2.5 py-1 rounded-md bg-vermilion/10 hover:bg-vermilion/20 text-vermilion border border-vermilion/30 font-medium transition cursor-pointer ml-1">
+            Đưa về giữa
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung Viewport chứa sơ đồ cây -->
+      <div id="tree-viewport" class="tree-viewport flex-1 min-h-[68vh] w-full">
+        <div id="tree-canvas" class="tree-canvas tree">
+          <!-- Cây được render động tại đây -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5. CHẾ ĐỘ XEM: GIỚI THIỆU, BỐI CẢNH & LỜI RĂN DẠY -->
+    <section id="view-intro" class="hidden max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- Banner đầu trang phong cách cổ điển -->
+      <div class="bg-paper-card rounded-2xl border-2 border-bronze shadow-sm p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-bronze via-vermilion to-bronze"></div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bronze mb-2">Tư liệu lưu truyền nội bộ</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-vermilion">Gia Phả Dòng Họ Trần</h2>
+        <p class="text-sm text-ink-muted mt-2 max-w-2xl mx-auto">
+          Ghi chép lời tựa mở đầu, bối cảnh lịch sử thời cuộc và gia huấn tổ tiên từ quyển gia phả giấy.
+          Bạn có thể chỉnh sửa trực tiếp từng mục ngay tại đây — nội dung sẽ tự động lưu trên trình duyệt của bạn.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 no-print">
+          <button onclick="resetAllIntroSections()" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-xs font-medium text-ink-muted hover:text-vermilion transition cursor-pointer">
+            Khôi phục tất cả về mẫu mặc định
+          </button>
+        </div>
+      </div>
+
+      <!-- Phần 1: Lời giới thiệu & Lịch sử dòng họ -->
+      <article class="bg-paper-card rounded-2xl border border-paper-dark shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-paper/70 border-b border-paper-dark flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-vermilion/10 text-vermilion border border-vermilion/25 flex items-center justify-center font-serif font-bold text-sm">I</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">Lời Giới Thiệu &amp; Lịch Sử Dòng Họ</h3>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="btn-edit-intro" onclick="toggleIntroEdit('intro')" class="px-3 py-1.5 rounded-lg bg-vermilion/10 hover:bg-vermilion hover:text-paper text-vermilion border border-vermilion/30 text-xs font-semibold transition cursor-pointer">
+              Chỉnh sửa nội dung
+            </button>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div id="display-intro" class="text-[15px] leading-relaxed text-ink whitespace-pre-line font-sans"></div>
+          <div id="editor-intro" class="hidden space-y-3">
+            <textarea id="textarea-intro" rows="8" class="w-full p-3.5 rounded-xl border border-bronze/50 bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 text-sm leading-relaxed" placeholder="Nhập lời mở đầu, nguồn gốc dòng họ, quá trình lập nghiệp từ quyển gia phả cũ..."></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="resetIntroSection('intro')" class="px-3 py-1.5 rounded-lg text-xs text-ink-muted hover:text-vermilion hover:bg-paper-dark transition cursor-pointer">Khôi phục mẫu gợi ý</button>
+              <div class="flex items-center gap-2">
+                <button onclick="cancelIntroEdit('intro')" class="px-3.5 py-1.5 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-xs font-medium transition cursor-pointer">Hủy</button>
+                <button onclick="saveIntroSection('intro')" class="px-4 py-1.5 rounded-lg bg-vermilion hover:bg-vermilion-light text-paper text-xs font-semibold shadow-sm transition cursor-pointer">Lưu nội dung</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Phần 2: Bối cảnh lịch sử & Diễn biến thời cuộc -->
+      <article class="bg-paper-card rounded-2xl border border-paper-dark shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-paper/70 border-b border-paper-dark flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-bronze/15 text-bronze border border-bronze/35 flex items-center justify-center font-serif font-bold text-sm">II</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">Bối Cảnh Lịch Sử &amp; Diễn Biến Thời Cuộc</h3>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="btn-edit-context" onclick="toggleIntroEdit('context')" class="px-3 py-1.5 rounded-lg bg-bronze/15 hover:bg-bronze hover:text-white text-bronze border border-bronze/40 text-xs font-semibold transition cursor-pointer">
+              Chỉnh sửa nội dung
+            </button>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div id="display-context" class="space-y-4"></div>
+          <div id="editor-context" class="hidden space-y-3">
+            <p class="text-xs text-ink-muted">Mẹo trình bày dòng thời gian: nhập mỗi mốc trên một dòng theo dạng <code class="bg-paper-dark px-1.5 py-0.5 rounded">Mốc thời gian / Triều đại | Nội dung diễn biến</code>. Hoặc viết thành đoạn văn thông thường.</p>
+            <textarea id="textarea-context" rows="8" class="w-full p-3.5 rounded-xl border border-bronze/50 bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 text-sm leading-relaxed" placeholder="VD: Thế kỷ XIX (Thời Nguyễn) | Cụ Thủy tổ di cư về lập nghiệp..."></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="resetIntroSection('context')" class="px-3 py-1.5 rounded-lg text-xs text-ink-muted hover:text-vermilion hover:bg-paper-dark transition cursor-pointer">Khôi phục mẫu gợi ý</button>
+              <div class="flex items-center gap-2">
+                <button onclick="cancelIntroEdit('context')" class="px-3.5 py-1.5 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-xs font-medium transition cursor-pointer">Hủy</button>
+                <button onclick="saveIntroSection('context')" class="px-4 py-1.5 rounded-lg bg-vermilion hover:bg-vermilion-light text-paper text-xs font-semibold shadow-sm transition cursor-pointer">Lưu nội dung</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Phần 3: Lời răn dạy tổ tiên / Gia huấn -->
+      <article class="bg-[#fcf6eb] rounded-2xl border-2 border-bronze/60 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-bronze/15 border-b border-bronze/35 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-vermilion text-paper flex items-center justify-center font-serif font-bold text-sm">III</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-vermilion">Lời Răn Dạy Tổ Tiên &amp; Gia Huấn</h3>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="btn-edit-teachings" onclick="toggleIntroEdit('teachings')" class="px-3 py-1.5 rounded-lg bg-vermilion/10 hover:bg-vermilion hover:text-paper text-vermilion border border-vermilion/30 text-xs font-semibold transition cursor-pointer">
+              Chỉnh sửa nội dung
+            </button>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div id="display-teachings" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="editor-teachings" class="hidden space-y-3">
+            <p class="text-xs text-ink-muted">Mỗi câu răn dạy / điều gia huấn đặt trên một dòng riêng để tự động hiển thị thành từng thẻ trang nghiêm.</p>
+            <textarea id="textarea-teachings" rows="7" class="w-full p-3.5 rounded-xl border border-bronze/50 bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 text-sm leading-relaxed" placeholder="Nhập từng lời răn dạy của tổ tiên trên mỗi dòng..."></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="resetIntroSection('teachings')" class="px-3 py-1.5 rounded-lg text-xs text-ink-muted hover:text-vermilion hover:bg-paper-dark transition cursor-pointer">Khôi phục mẫu gợi ý</button>
+              <div class="flex items-center gap-2">
+                <button onclick="cancelIntroEdit('teachings')" class="px-3.5 py-1.5 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-xs font-medium transition cursor-pointer">Hủy</button>
+                <button onclick="saveIntroSection('teachings')" class="px-4 py-1.5 rounded-lg bg-vermilion hover:bg-vermilion-light text-paper text-xs font-semibold shadow-sm transition cursor-pointer">Lưu nội dung</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. CHẾ ĐỘ XEM: DANH SÁCH NGÀY GIỖ ÂM LỊCH -->
+    <section id="view-anniv" class="hidden max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="bg-paper-card rounded-2xl border border-paper-dark shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-paper-dark flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-paper/50">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-vermilion">Danh Sách Ngày Giỗ Âm Lịch</h2>
+            <p class="text-sm text-ink-muted">Tổng hợp các thành viên đã có thông tin ngày giỗ, sắp xếp theo tháng âm lịch.</p>
+          </div>
+          <span id="anniv-count" class="px-3 py-1 rounded-full bg-vermilion/10 text-vermilion text-sm font-semibold self-start">0 người</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-paper-dark/60 text-ink border-b border-paper-dark">
+                <th class="px-4 py-3 font-semibold">Ngày giỗ ÂL</th>
+                <th class="px-4 py-3 font-semibold">Họ và tên</th>
+                <th class="px-4 py-3 font-semibold">Đời</th>
+                <th class="px-4 py-3 font-semibold">Năm sinh - Mất</th>
+                <th class="px-4 py-3 font-semibold">Ghi chú / Mộ phần</th>
+                <th class="px-4 py-3 font-semibold text-right">Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="anniv-tbody" class="divide-y divide-paper-dark/60">
+              <!-- Dữ liệu render bằng JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHẾ ĐỘ XEM: KIỂM TRA DỮ LIỆU (DATA AUDIT) -->
+    <section id="view-audit" class="hidden max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+      <!-- Thẻ thống kê tổng quan -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-paper-card p-5 rounded-2xl border border-paper-dark shadow-sm">
+          <div class="text-xs font-semibold text-ink-muted uppercase tracking-wider">Tổng thành viên</div>
+          <div id="stat-total" class="font-serif text-3xl font-bold text-ink mt-1">0</div>
+        </div>
+        <div class="bg-paper-card p-5 rounded-2xl border border-paper-dark shadow-sm">
+          <div class="text-xs font-semibold text-ink-muted uppercase tracking-wider">Số đời ghi nhận</div>
+          <div id="stat-gens" class="font-serif text-3xl font-bold text-vermilion mt-1">0</div>
+        </div>
+        <div class="bg-paper-card p-5 rounded-2xl border border-paper-dark shadow-sm">
+          <div class="text-xs font-semibold text-ink-muted uppercase tracking-wider">Nam / Nữ</div>
+          <div id="stat-gender" class="font-serif text-3xl font-bold text-male mt-1">0 / 0</div>
+        </div>
+        <div class="bg-paper-card p-5 rounded-2xl border border-paper-dark shadow-sm">
+          <div class="text-xs font-semibold text-ink-muted uppercase tracking-wider">Cảnh báo dữ liệu</div>
+          <div id="stat-issues" class="font-serif text-3xl font-bold text-amber-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Chi tiết báo cáo lỗi -->
+      <div class="bg-paper-card rounded-2xl border border-paper-dark shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-paper-dark bg-paper/50">
+          <h2 class="font-serif text-xl font-bold text-ink">Báo Cáo Tính Toàn Vẹn Dữ Liệu CSV</h2>
+          <p class="text-sm text-ink-muted mt-0.5">Tự động phát hiện trùng mã ID, thiếu tên, sai liên kết <code class="bg-paper-dark px-1 rounded">parent_id</code> hoặc nhiều gốc cây để bạn dễ sửa trên Google Sheets.</p>
+        </div>
+        <div id="audit-list" class="p-5 space-y-3">
+          <!-- Render danh sách cảnh báo -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NỀN MỜ CHO DRAWER CHI TIẾT -->
+  <div id="drawer-backdrop" onclick="closeDetail()" class="fixed inset-0 bg-ink/40 backdrop-blur-[2px] z-40 hidden transition-opacity"></div>
+
+  <!-- DRAWER XEM CHI TIẾT THÀNH VIÊN (BÊN PHẢI) -->
+  <aside id="detail-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper-card shadow-2xl border-l-2 border-bronze z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-vermilion text-paper px-5 py-4 flex items-start justify-between border-b-2 border-bronze">
+      <div>
+        <div id="detail-meta-badge" class="inline-flex items-center gap-1.5 text-xs font-medium bg-paper/15 px-2.5 py-0.5 rounded-full mb-1.5">
+          Đời 1 • Con thứ 1
+        </div>
+        <h2 id="detail-name" class="font-serif text-2xl font-bold leading-snug">Họ và tên</h2>
+        <p id="detail-alias" class="text-sm italic text-paper/85 mt-0.5"></p>
+      </div>
+      <button onclick="closeDetail()" class="w-8 h-8 rounded-full bg-paper/15 hover:bg-paper/30 flex items-center justify-center text-paper cursor-pointer shrink-0">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+      <!-- Bảng thông tin cơ bản -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-paper rounded-xl p-3 border border-paper-dark">
+          <div class="text-xs text-ink-muted">Mã ID</div>
+          <div id="detail-id" class="font-mono font-semibold text-ink mt-0.5">-</div>
+        </div>
+        <div class="bg-paper rounded-xl p-3 border border-paper-dark">
+          <div class="text-xs text-ink-muted">Giới tính</div>
+          <div id="detail-gender" class="font-semibold text-ink mt-0.5">-</div>
+        </div>
+        <div class="bg-paper rounded-xl p-3 border border-paper-dark">
+          <div class="text-xs text-ink-muted">Năm sinh - Năm mất</div>
+          <div id="detail-birth-death" class="font-semibold text-ink mt-0.5">-</div>
+        </div>
+        <div class="bg-paper rounded-xl p-3 border border-paper-dark">
+          <div class="text-xs text-ink-muted">Ngày giỗ âm lịch</div>
+          <div id="detail-anniv" class="font-semibold text-vermilion mt-0.5">-</div>
+        </div>
+      </div>
+
+      <!-- Vợ / Chồng -->
+      <div class="bg-paper rounded-xl p-4 border border-paper-dark">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">Phu quân / Phu nhân (Vợ / Chồng)</h3>
+        <div id="detail-spouse" class="space-y-1.5 text-ink leading-relaxed">-</div>
+      </div>
+
+      <!-- Tiểu sử / Mộ phần / Lịch sử -->
+      <div class="bg-paper rounded-xl p-4 border border-paper-dark">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">Tiểu sử, Mộ phần & Ghi chú lịch sử</h3>
+        <div id="detail-bio" class="text-ink leading-relaxed whitespace-pre-line">-</div>
+      </div>
+
+      <!-- Liên kết Cha/Mẹ & Các con -->
+      <div class="space-y-3 pt-1">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">Cha / Mẹ trực tiếp</h3>
+          <div id="detail-parent"></div>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">Các con (<span id="detail-children-count">0</span>)</h3>
+          <div id="detail-children" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL CẤU HÌNH NGUỒN DỮ LIỆU -->
+  <div id="source-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-paper-card rounded-2xl border-2 border-bronze shadow-2xl max-w-xl w-full overflow-hidden">
+      <div class="bg-vermilion text-paper px-5 py-4 flex items-center justify-between">
+        <h2 class="font-serif text-xl font-bold">Cấu Hình Nguồn Dữ Liệu Gia Phả</h2>
+        <button onclick="closeSourceModal()" class="w-8 h-8 rounded-full bg-paper/15 hover:bg-paper/30 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5 text-sm">
+        <!-- Cách 1: Google Sheets CSV URL -->
+        <div class="space-y-2">
+          <label class="font-semibold text-ink block">1. Kết nối trực tiếp Google Sheets (Khuyên dùng)</label>
+          <p class="text-xs text-ink-muted">Trên Google Sheets chọn: <strong>Tệp → Chia sẻ → Xuất bản lên web → Chọn trang tính → Định dạng CSV</strong>, rồi dán đường dẫn vào đây:</p>
+          <input id="csv-url-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3 py-2 rounded-lg border border-paper-dark bg-paper focus:bg-white focus:outline-none focus:ring-2 focus:ring-vermilion/40 font-mono text-xs">
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="loadFromUrlInput()" class="px-4 py-2 rounded-lg bg-vermilion hover:bg-vermilion-light text-paper font-medium transition cursor-pointer">
+              Lưu & Tải dữ liệu
+            </button>
+            <button onclick="clearSavedUrl()" class="px-3 py-2 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-ink-muted transition cursor-pointer">
+              Xóa URL đã lưu
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-paper-dark">
+
+        <!-- Cách 2: Tải file CSV từ máy tính -->
+        <div class="space-y-2">
+          <label class="font-semibold text-ink block">2. Mở file CSV từ máy tính (Xem thử offline)</label>
+          <input id="csv-file-input" type="file" accept=".csv" onchange="handleFileUpload(event)" class="block w-full text-xs text-ink-muted file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bronze file:text-white hover:file:bg-bronze-light cursor-pointer">
+        </div>
+
+        <hr class="border-paper-dark">
+
+        <!-- Tải file mẫu & quay về mẫu -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button onclick="downloadSampleCSV()" class="px-3 py-2 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark text-ink font-medium transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Tải file CSV mẫu (11 cột)
+          </button>
+          <button onclick="useSampleData()" class="px-3 py-2 rounded-lg text-vermilion hover:bg-vermilion/10 font-medium transition cursor-pointer">
+            Dùng lại dữ liệu mẫu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THÔNG BÁO (TOAST) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-paper px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium z-[60] hidden transition-all"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU MẪU MINH HỌA (11 CỘT CHUẨN)
+    // Bao gồm: thượng tổ để trống order, nhiều vợ, con nuôi, nút khuyết danh UNKN_
+    // =========================================================================
+    const SAMPLE_CSV = `id,parent_id,generation,order,name,alias,gender,birth_death,death_anniv,spouse,bio
+D1_01,,1,,Trần Đức Minh,Thủy tổ Tự Huyền Đức,Nam,1790 - 1862,15/08 ÂL,Chính thất: Bà Lê Thị Hoa (1794 - 1868),"Thủy tổ lập nghiệp tại vùng đồng bằng Bắc Bộ thời Nguyễn. Thượng tổ để trống cột order để kiểm tra khả năng xử lý an toàn. Mộ táng tại Gò Đống Cao."
+D2_01,D1_01,2,1,Trần Văn An,Cụ Cả An,Nam,1820 - 1888,04/03 ÂL,"Vợ cả: Bà Phạm Thị Mai (1823 - 1870); Vợ kế: Bà Đỗ Thị Cúc (1835 - 1902)","Trưởng nam đời 2, giữ hương hỏa và biên chép bản gia phả giấy đầu tiên. Có hai bà vợ."
+D2_02,D1_01,2,2,Trần Thị Bích,Cô Hai Bích,Nữ,1824 - 1895,20/07 ÂL,Ông Nguyễn Văn Hùng (1822 - 1890),"Con gái thứ hai của Thủy tổ, xuất giá về làng bên."
+UNKN_D2,D1_01,2,99,Chưa rõ danh tính (Đời 2),,Nam,? - ?,,"Nút khuyết danh tạm thời để nối nhánh đời 3 bị thất lạc thông tin cha mẹ trực tiếp do biến cố cuối thế kỷ 19."
+D3_01,D2_01,3,1,Trần Minh Tuấn,Tự Trọng Nghĩa,Nam,1848 - 1915,12/11 ÂL,Bà Vũ Thị Ngọc (1852 - 1922),"Con trai bà Phạm Thị Mai (vợ cả). Làm thầy đồ dạy chữ Nho tại làng."
+D3_02,D2_01,3,2,Trần Minh Dũng,,Nam,1862 - 1930,09/05 ÂL,Bà Hoàng Thị Sen (1866 - 1938),"Con trai bà Đỗ Thị Cúc (vợ kế). Khai khẩn thêm ruộng đất ở xóm Nam."
+D3_03_CN,D2_01,3,3,Trần Văn Tâm,,Nam,1868 - 1940,18/02 ÂL,Bà Ngô Thị Huệ (1870 - 1945),"Con nuôi của cụ Trần Văn An; được ghi nhận vào phả hệ và thờ cúng tại nhà thờ họ."
+D3_04,UNKN_D2,3,1,Trần Văn Hải,,Nam,1858 - 1925,22/10 ÂL,Bà Lý Thị Thu (1862 - 1931),"Thuộc đời 3, chưa rõ là con của người con nào ở đời 2. Cần đối chiếu thêm bia đá."
+D4_01,D3_01,4,1,Trần Quốc Hưng,,Nam,1878 - 1949,03/01 ÂL,Bà Đinh Thị Lan (1882 - 1960),"Trưởng tôn đời 4, gìn giữ sắc phong và bản sơ đồ cây vẽ tay."
+D4_02,D3_01,4,2,Trần Thị Hạnh,,Nữ,1883 - 1958,14/04 ÂL,Ông Bùi Văn Khánh (1880 - 1952),"Con gái thứ hai của ông Trần Minh Tuấn."
+D4_03,D3_02,4,1,Trần Quốc Bình,,Nam,1892 - 1965,27/09 ÂL,Bà Cao Thị Nhung (1895 - 1972),"Phát triển chi hai, sống nhân hậu được làng xóm quý mến."
+D5_01,D4_01,5,1,Trần Quang Khải,,Nam,1908 - 1982,06/06 ÂL,Bà Dương Thị Thảo (1912 - 1990),"Tái lập quyển gia phả giấy năm 1968 sau chiến tranh."
+D5_02,D4_01,5,2,Trần Quang Vinh,,Nam,1914 - 1995,11/12 ÂL,Bà Phan Thị Yến (1918 - 2001),"Tham gia công tác giáo dục tại địa phương."
+D6_01,D5_01,6,1,Trần Anh Quân,,Nam,1942 - 2018,25/03 ÂL,Bà Mai Thị Phương (1945 - nay),"Người lưu giữ bản gia phả và sơ đồ vẽ tay để truyền lại cho con cháu số hóa."
+D6_02,D5_01,6,2,Trần Thị Minh Châu,,Nữ,1947 - nay,,Ông Đặng Văn Sơn,"Đang sinh sống tại Hà Nội."`;
+
+    // =========================================================================
+    // 2. BIẾN TRẠNG THÁI TOÀN CỤC
+    // =========================================================================
+    const STORAGE_KEY_URL = 'giapha_csv_url_v1';
+    const STORAGE_KEY_INTRO = 'giapha_tran_intro_content_v1';
+
+    const DEFAULT_INTRO_CONTENT = {
+      intro: `Kính thưa toàn thể con cháu trong dòng họ Trần,
+
+"Cây có cội mới nở cành xanh ngọn, nước có nguồn mới bể rộng sông sâu." Quyển gia phả này được số hóa lại từ bản gia phả giấy và sơ đồ cây vẽ tay do ông nội để lại, nhằm gìn giữ cội nguồn, giúp các thế hệ con cháu hiểu rõ tôn ti trật tự, ngày giỗ tổ tiên và công đức của các bậc tiền nhân.
+
+Mọi tư liệu tên húy, tên tự, năm sinh - năm mất và phần mộ đều được kế thừa cẩn trọng từ bản gốc. Trong quá trình cập nhật, con cháu các chi nếu phát hiện sai sót hoặc có thêm tư liệu mới xin báo lại người phụ trách gia phả để cùng hiệu đính.`,
+      context: `Cuối thế kỷ XVIII - Đầu XIX | Cụ Thủy tổ rời quê cũ, di cư đến vùng đất mới khai khẩn ruộng vườn, dựng cơ nghiệp và lập nên chi họ Trần tại địa phương.
+Giữa thế kỷ XIX - Đầu XX (Thời Nguyễn) | Trải qua nhiều biến động thời cuộc, thuế khóa và loạn lạc, các cụ đời 2 - 3 vẫn giữ vững nếp nhà, duy trì việc thờ cúng tổ tiên và ghi chép gia phả bằng chữ Hán Nôm.
+Năm 1945 - 1975 | Giai đoạn đất nước chiến tranh, một số tư liệu cũ bị thất lạc hoặc hư hại; các cụ đời trên vẫn cẩn thận bảo quản bản gốc và vẽ lại sơ đồ cây bằng tay.
+Ngày nay | Con cháu số hóa toàn bộ sơ đồ 11 đời lên hệ thống web tĩnh kết hợp Google Sheets để thuận tiện tra cứu, in ấn và tiếp nối cập nhật cho muôn đời sau.`,
+      teachings: `Kính trên nhường dưới, lấy chữ Hiếu và chữ Hòa làm gốc để giữ vững nếp nhà bền lâu.
+Anh em trong họ như chân với tay, biết thương yêu, đùm bọc và giúp đỡ nhau lúc hoạn nạn.
+Con cháu phải chăm chỉ học hành, rèn luyện đạo đức, giữ gìn thanh danh và truyền thống dòng họ.
+Không quên nguồn cội, hằng năm giữ trọn lễ giỗ tổ tiên, chăm sóc phần mộ các bậc tiền nhân.`
+    };
+
+    let allMembers = [];
+    let memberMap = new Map();
+    let childrenMap = new Map();
+    let rootNodes = [];
+    let collapsedIds = new Set();
+    let selectedId = null;
+    let searchTerm = '';
+    let filterGen = 'all';
+    let currentTab = 'tree';
+
+    // Biến cho Pan / Zoom
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+
+    // =========================================================================
+    // 3. KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initPanZoom();
+      initEventListeners();
+      renderIntroSections();
+
+      const savedUrl = localStorage.getItem(STORAGE_KEY_URL);
+      if (savedUrl) {
+        document.getElementById('csv-url-input').value = savedUrl;
+        fetchCSVFromUrl(savedUrl);
+      } else {
+        parseAndLoadCSV(SAMPLE_CSV, 'Đang hiển thị dữ liệu mẫu minh họa');
+      }
+    });
+
+    function initEventListeners() {
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        document.getElementById('clear-search').classList.toggle('hidden', !searchTerm);
+        applyFiltersAndRender();
+      });
+
+      document.getElementById('gen-filter').addEventListener('change', (e) => {
+        filterGen = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      // Phím Esc để đóng drawer/modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetail();
+          closeSourceModal();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. ĐỌC VÀ PHÂN TÍCH CSV BẰNG PAPAPARSE
+    // =========================================================================
+    function fetchCSVFromUrl(url) {
+      showToast('Đang tải dữ liệu từ Google Sheets...');
+      Papa.parse(url, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: (results) => {
+          if (results.data && results.data.length > 0) {
+            processRawRows(results.data, 'Đã kết nối Google Sheets CSV');
+            showToast('Tải dữ liệu thành công!');
+          } else {
+            showToast('File CSV trống hoặc không đúng định dạng.', true);
+          }
+        },
+        error: () => {
+          showToast('Không thể tải URL CSV. Hãy kiểm tra quyền xuất bản web.', true);
+          parseAndLoadCSV(SAMPLE_CSV, 'Lỗi tải URL — Đang dùng dữ liệu mẫu');
+        }
+      });
+    }
+
+    function parseAndLoadCSV(csvString, sourceLabel) {
+      Papa.parse(csvString, {
+        header: true,
+        skipEmptyLines: true,
+        complete: (results) => {
+          processRawRows(results.data, sourceLabel);
+        }
+      });
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: (results) => {
+          processRawRows(results.data, `File cục bộ: ${file.name}`);
+          closeSourceModal();
+          showToast(`Đã nạp ${results.data.length} thành viên từ ${file.name}`);
+        },
+        error: () => showToast('Lỗi đọc file CSV!', true)
+      });
+    }
+
+    // Chuẩn hóa dữ liệu & dựng cấu trúc cây
+    function processRawRows(rows, sourceLabel) {
+      // Cập nhật nhãn nguồn
+      const badge = document.getElementById('data-source-badge');
+      badge.innerHTML = `<span class="inline-block w-2 h-2 rounded-full ${sourceLabel.includes('Sheets') ? 'bg-emerald-400' : 'bg-amber-300'}"></span> ${escapeHtml(sourceLabel)}`;
+
+      allMembers = rows
+        .map((raw, idx) => {
+          const clean = (v) => (v === null || v === undefined ? '' : String(v).trim());
+          const id = clean(raw.id);
+          const parent_id = clean(raw.parent_id);
+          const genNum = Number(clean(raw.generation));
+          const generation = Number.isFinite(genNum) && genNum > 0 ? genNum : 1;
+
+          // Xử lý an toàn cột order (thượng tổ để trống mặc định thành 1)
+          const rawOrder = clean(raw.order);
+          const orderNum = rawOrder !== '' && Number.isFinite(Number(rawOrder)) ? Number(rawOrder) : 1;
+
+          return {
+            _rowIndex: idx + 2, // số hàng thực tế trong Google Sheets
+            id,
+            parent_id,
+            generation,
+            order: orderNum,
+            rawOrder,
+            name: clean(raw.name),
+            alias: clean(raw.alias),
+            gender: clean(raw.gender),
+            birth_death: clean(raw.birth_death),
+            death_anniv: clean(raw.death_anniv),
+            spouse: clean(raw.spouse),
+            bio: clean(raw.bio),
+          };
+        })
+        .filter((m) => m.id !== '' || m.name !== '');
+
+      // Tạo Map tra cứu
+      memberMap = new Map();
+      childrenMap = new Map();
+      allMembers.forEach((m) => {
+        if (m.id && !memberMap.has(m.id)) {
+          memberMap.set(m.id, m);
+        }
+        if (!childrenMap.has(m.id)) {
+          childrenMap.set(m.id, []);
+        }
+      });
+
+      // Gắn con vào cha
+      rootNodes = [];
+      allMembers.forEach((m) => {
+        if (m.parent_id && memberMap.has(m.parent_id)) {
+          childrenMap.get(m.parent_id).push(m);
+        } else {
+          rootNodes.push(m);
+        }
+      });
+
+      // Sắp xếp anh em theo cột order tăng dần
+      childrenMap.forEach((kids) => {
+        kids.sort((a, b) => a.order - b.order);
+      });
+      rootNodes.sort((a, b) => a.generation - b.generation || a.order - b.order);
+
+      collapsedIds.clear();
+      populateGenerationSelects();
+      renderAudit();
+      renderAnniversaries();
+      renderTree();
+      resetView();
+    }
+
+    // Điền danh sách Đời động vào bộ lọc
+    function populateGenerationSelects() {
+      const gens = [...new Set(allMembers.map((m) => m.generation))].sort((a, b) => a - b);
+      const filterSel = document.getElementById('gen-filter');
+      const collapseSel = document.getElementById('collapse-level');
+
+      filterSel.innerHTML = `<option value="all">Tất cả (${gens.length} đời)</option>` +
+        gens.map((g) => `<option value="${g}">Đời thứ ${g}</option>`).join('');
+
+      collapseSel.innerHTML = `<option value="">Chọn đời...</option>` +
+        gens.map((g) => `<option value="${g}">Hiển thị tới đời ${g}</option>`).join('');
+    }
+
+    // =========================================================================
+    // 5. VẼ SƠ ĐỒ CÂY GIA PHẢ
+    // =========================================================================
+    function renderTree() {
+      const container = document.getElementById('tree-canvas');
+      if (rootNodes.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-ink-muted">Không có dữ liệu để vẽ sơ đồ cây.</div>`;
+        return;
+      }
+
+      const ul = document.createElement('ul');
+      rootNodes.forEach((root) => {
+        ul.appendChild(buildTreeNodeElement(root));
+      });
+      container.innerHTML = '';
+      container.appendChild(ul);
+    }
+
+    function buildTreeNodeElement(member) {
+      const li = document.createElement('li');
+      const kids = childrenMap.get(member.id) || [];
+      const isCollapsed = collapsedIds.has(member.id);
+      if (isCollapsed) li.classList.add('collapsed');
+
+      const isMale = member.gender.toLowerCase().startsWith('nam');
+      const isFemale = member.gender.toLowerCase().startsWith('nữ') || member.gender.toLowerCase().startsWith('nu');
+      const isUnknown = member.id.toUpperCase().startsWith('UNKN') || member.name.toLowerCase().includes('chưa rõ');
+      const isAdopted = member.id.toUpperCase().includes('_CN') || member.bio.toLowerCase().includes('con nuôi');
+
+      const matchesSearch = searchTerm && (
+        member.name.toLowerCase().includes(searchTerm) ||
+        member.alias.toLowerCase().includes(searchTerm) ||
+        member.id.toLowerCase().includes(searchTerm)
+      );
+      const matchesGen = filterGen !== 'all' && String(member.generation) === String(filterGen);
+
+      const card = document.createElement('div');
+      card.className = `member-card ${isFemale ? 'gender-female' : 'gender-male'} ${isUnknown ? 'is-unknown' : ''} ${selectedId === member.id ? 'is-selected' : ''} ${(matchesSearch || matchesGen) ? 'is-highlighted' : ''}`;
+      card.dataset.id = member.id;
+      card.onclick = (e) => {
+        e.stopPropagation();
+        openDetail(member.id);
+      };
+
+      // Nhãn phụ trên thẻ
+      let badges = `<span class="px-1.5 py-0.5 rounded bg-paper-dark text-ink text-[10px] font-semibold">Đời ${member.generation}</span>`;
+      if (isAdopted) {
+        badges += `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-medium">Con nuôi</span>`;
+      } else if (isUnknown) {
+        badges += `<span class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-700 text-[10px] font-medium">Khuyết danh</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="flex items-center justify-center gap-1 flex-wrap mb-1">
+          ${badges}
+        </div>
+        <div class="font-serif font-bold text-[15px] leading-snug text-ink">${escapeHtml(member.name || '(Chưa có tên)')}</div>
+        ${member.alias ? `<div class="text-[11px] italic text-vermilion/85 mt-0.5 line-clamp-1">${escapeHtml(member.alias)}</div>` : ''}
+        ${member.birth_death ? `<div class="text-[11px] text-ink-muted mt-1 font-medium">${escapeHtml(member.birth_death)}</div>` : ''}
+      `;
+
+      // Nút thu gọn / mở rộng nếu có con
+      if (kids.length > 0) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'toggle-btn';
+        toggleBtn.title = isCollapsed ? 'Mở rộng nhánh' : 'Thu gọn nhánh';
+        toggleBtn.textContent = isCollapsed ? '+' : '−';
+        toggleBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (collapsedIds.has(member.id)) {
+            collapsedIds.delete(member.id);
+          } else {
+            collapsedIds.add(member.id);
+          }
+          renderTree();
+        };
+        card.appendChild(toggleBtn);
+      }
+
+      li.appendChild(card);
+
+      if (kids.length > 0) {
+        const childUl = document.createElement('ul');
+        kids.forEach((k) => childUl.appendChild(buildTreeNodeElement(k)));
+        li.appendChild(childUl);
+      }
+
+      return li;
+    }
+
+    function expandAll() {
+      collapsedIds.clear();
+      document.getElementById('collapse-level').value = '';
+      renderTree();
+    }
+
+    function collapseToGeneration(maxGen) {
+      if (!maxGen) return;
+      const limit = Number(maxGen);
+      collapsedIds.clear();
+      allMembers.forEach((m) => {
+        if (m.generation >= limit && (childrenMap.get(m.id) || []).length > 0) {
+          collapsedIds.add(m.id);
+        }
+      });
+      renderTree();
+      resetView();
+    }
+
+    function applyFiltersAndRender() {
+      // Nếu đang tìm kiếm trên cây, tự động mở rộng nhánh chứa kết quả
+      if (searchTerm) {
+        allMembers.forEach((m) => {
+          const hit = m.name.toLowerCase().includes(searchTerm) ||
+                      m.alias.toLowerCase().includes(searchTerm) ||
+                      m.id.toLowerCase().includes(searchTerm);
+          if (hit) {
+            let curr = memberMap.get(m.parent_id);
+            while (curr) {
+              collapsedIds.delete(curr.id);
+              curr = memberMap.get(curr.parent_id);
+            }
+          }
+        });
+      }
+      renderTree();
+      renderAnniversaries();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchTerm = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      applyFiltersAndRender();
+    }
+
+    // =========================================================================
+    // 6. PAN & ZOOM CHO SƠ ĐỒ CÂY
+    // =========================================================================
+    function initPanZoom() {
+      const viewport = document.getElementById('tree-viewport');
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.member-card') || e.target.closest('.toggle-btn')) return;
+        isPanning = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isPanning) return;
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        updateTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        isPanning = false;
+      });
+
+      // Cuộn chuột để zoom
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        const newScale = Math.min(Math.max(scale * factor, 0.2), 2.5);
+        const rect = viewport.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        translateX = mx - (mx - translateX) * (newScale / scale);
+        translateY = my - (my - translateY) * (newScale / scale);
+        scale = newScale;
+        updateTransform();
+      }, { passive: false });
+    }
+
+    function zoomBy(factor) {
+      const viewport = document.getElementById('tree-viewport');
+      const rect = viewport.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 3;
+      const newScale = Math.min(Math.max(scale * factor, 0.2), 2.5);
+      translateX = cx - (cx - translateX) * (newScale / scale);
+      translateY = cy - (cy - translateY) * (newScale / scale);
+      scale = newScale;
+      updateTransform();
+    }
+
+    function resetView() {
+      const viewport = document.getElementById('tree-viewport');
+      const canvas = document.getElementById('tree-canvas');
+      requestAnimationFrame(() => {
+        const vw = viewport.clientWidth || window.innerWidth;
+        const cw = canvas.scrollWidth || 800;
+        scale = Math.min(1, Math.max(0.45, (vw - 40) / cw));
+        translateX = (vw - cw * scale) / 2;
+        translateY = 16;
+        updateTransform();
+      });
+    }
+
+    function updateTransform() {
+      const canvas = document.getElementById('tree-canvas');
+      canvas.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      document.getElementById('zoom-label').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    // =========================================================================
+    // 7. DANH SÁCH NGÀY GIỖ ÂM LỊCH
+    // =========================================================================
+    function extractLunarMonth(str) {
+      if (!str) return 99;
+      const m = str.match(/\/(\d{1,2})/);
+      if (m) return Number(m[1]);
+      if (str.toLowerCase().includes('tết')) return 1;
+      return 99;
+    }
+
+    function renderAnniversaries() {
+      const tbody = document.getElementById('anniv-tbody');
+      let list = allMembers.filter((m) => m.death_anniv !== '');
+
+      if (filterGen !== 'all') {
+        list = list.filter((m) => String(m.generation) === String(filterGen));
+      }
+      if (searchTerm) {
+        list = list.filter((m) =>
+          m.name.toLowerCase().includes(searchTerm) ||
+          m.alias.toLowerCase().includes(searchTerm) ||
+          m.death_anniv.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      list.sort((a, b) => extractLunarMonth(a.death_anniv) - extractLunarMonth(b.death_anniv));
+      document.getElementById('anniv-count').textContent = `${list.length} người`;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-ink-muted">Không có ngày giỗ phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((m) => `
+        <tr class="hover:bg-paper/80 transition cursor-pointer" onclick="openDetail('${escapeHtml(m.id)}')">
+          <td class="px-4 py-3 font-semibold text-vermilion whitespace-nowrap">${escapeHtml(m.death_anniv)}</td>
+          <td class="px-4 py-3">
+            <div class="font-semibold text-ink">${escapeHtml(m.name)}</div>
+            ${m.alias ? `<div class="text-xs italic text-ink-muted">${escapeHtml(m.alias)}</div>` : ''}
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">Đời ${m.generation}</td>
+          <td class="px-4 py-3 whitespace-nowrap text-ink-muted">${escapeHtml(m.birth_death || '-')}</td>
+          <td class="px-4 py-3 text-ink-muted max-w-xs truncate">${escapeHtml(m.bio || '-')}</td>
+          <td class="px-4 py-3 text-right">
+            <button class="px-2.5 py-1 rounded bg-paper-dark hover:bg-vermilion hover:text-paper text-xs font-medium transition cursor-pointer">Xem</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. KIỂM TRA DỮ LIỆU (DATA AUDIT)
+    // =========================================================================
+    function renderAudit() {
+      const issues = [];
+      const seenIds = new Map();
+
+      let maleCount = 0;
+      let femaleCount = 0;
+      const gens = new Set();
+
+      allMembers.forEach((m) => {
+        gens.add(m.generation);
+        if (m.gender.toLowerCase().startsWith('nam')) maleCount++;
+        else if (m.gender.toLowerCase().startsWith('nữ') || m.gender.toLowerCase().startsWith('nu')) femaleCount++;
+
+        if (!m.id) {
+          issues.push({ level: 'error', msg: `Hàng ${m._rowIndex}: Thiếu mã định danh (id).` });
+        } else if (seenIds.has(m.id)) {
+          issues.push({ level: 'error', msg: `Hàng ${m._rowIndex}: Trùng mã id "${m.id}" (đã xuất hiện ở hàng ${seenIds.get(m.id)}).` });
+        } else {
+          seenIds.set(m.id, m._rowIndex);
+        }
+
+        if (!m.name) {
+          issues.push({ level: 'warn', msg: `Hàng ${m._rowIndex} (${m.id}): Chưa nhập Họ và tên.` });
+        }
+
+        if (m.parent_id && !memberMap.has(m.parent_id)) {
+          issues.push({ level: 'error', msg: `Hàng ${m._rowIndex} (${m.name || m.id}): parent_id "${m.parent_id}" không tồn tại trong cột id.` });
+        }
+      });
+
+      if (rootNodes.length > 1) {
+        issues.push({
+          level: 'warn',
+          msg: `Phát hiện ${rootNodes.length} nút gốc (để trống parent_id hoặc sai liên kết): ${rootNodes.map((r) => r.id || r.name).join(', ')}.`
+        });
+      }
+
+      document.getElementById('stat-total').textContent = allMembers.length;
+      document.getElementById('stat-gens').textContent = gens.size;
+      document.getElementById('stat-gender').textContent = `${maleCount} / ${femaleCount}`;
+      document.getElementById('stat-issues').textContent = issues.length;
+
+      const badge = document.getElementById('audit-badge');
+      badge.textContent = issues.length;
+      badge.classList.toggle('hidden', issues.length === 0);
+
+      const listEl = document.getElementById('audit-list');
+      if (issues.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div><strong>Dữ liệu hợp lệ!</strong> Không phát hiện trùng mã ID, thiếu tên hay lỗi liên kết parent_id.</div>
+          </div>`;
+      } else {
+        listEl.innerHTML = issues.map((it) => `
+          <div class="p-3.5 rounded-xl border flex items-start gap-3 ${it.level === 'error' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded ${it.level === 'error' ? 'bg-red-600 text-white' : 'bg-amber-600 text-white'}">${it.level === 'error' ? 'Lỗi' : 'Lưu ý'}</span>
+            <span>${escapeHtml(it.msg)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 9. BẢNG CHI TIẾT THÀNH VIÊN (DRAWER)
+    // =========================================================================
+    function openDetail(id) {
+      const m = memberMap.get(id);
+      if (!m) return;
+      selectedId = id;
+      renderTree(); // Cập nhật viền chọn trên cây
+
+      document.getElementById('detail-meta-badge').textContent = `Đời ${m.generation} • Thứ tự: ${m.rawOrder !== '' ? m.rawOrder : 'Mặc định (1)'}`;
+      document.getElementById('detail-name').textContent = m.name || '(Chưa có tên)';
+      const aliasEl = document.getElementById('detail-alias');
+      aliasEl.textContent = m.alias ? `Tên tự / hiệu: ${m.alias}` : '';
+      aliasEl.classList.toggle('hidden', !m.alias);
+
+      document.getElementById('detail-id').textContent = m.id;
+      document.getElementById('detail-gender').textContent = m.gender || 'Chưa rõ';
+      document.getElementById('detail-birth-death').textContent = m.birth_death || 'Chưa rõ';
+      document.getElementById('detail-anniv').textContent = m.death_anniv || 'Không có';
+
+      // Tách dòng danh sách vợ/chồng nếu có dấu ; hoặc xuống dòng
+      const spouseEl = document.getElementById('detail-spouse');
+      if (m.spouse) {
+        const list = m.spouse.split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
+        spouseEl.innerHTML = list.map((s) => `<div class="flex items-start gap-2"><span class="text-bronze mt-1">•</span><span>${escapeHtml(s)}</span></div>`).join('');
+      } else {
+        spouseEl.textContent = 'Chưa có thông tin';
+      }
+
+      document.getElementById('detail-bio').textContent = m.bio || 'Chưa có tiểu sử hoặc ghi chú.';
+
+      // Liên kết Cha/Mẹ
+      const parentEl = document.getElementById('detail-parent');
+      const parent = m.parent_id ? memberMap.get(m.parent_id) : null;
+      if (parent) {
+        parentEl.innerHTML = `
+          <button onclick="openDetail('${escapeHtml(parent.id)}')" class="w-full text-left px-3 py-2 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark flex items-center justify-between transition cursor-pointer">
+            <span class="font-medium text-ink">${escapeHtml(parent.name)} <span class="text-xs text-ink-muted">(Đời ${parent.generation})</span></span>
+            <span class="text-xs text-vermilion font-semibold">Xem →</span>
+          </button>`;
+      } else {
+        parentEl.innerHTML = `<div class="text-xs text-ink-muted italic">Không có (Thủy tổ hoặc nút gốc)</div>`;
+      }
+
+      // Danh sách các con
+      const kids = childrenMap.get(m.id) || [];
+      document.getElementById('detail-children-count').textContent = kids.length;
+      const kidsEl = document.getElementById('detail-children');
+      if (kids.length > 0) {
+        kidsEl.innerHTML = kids.map((k) => `
+          <button onclick="openDetail('${escapeHtml(k.id)}')" class="w-full text-left px-3 py-2 rounded-lg bg-paper hover:bg-paper-dark border border-paper-dark flex items-center justify-between transition cursor-pointer">
+            <span class="font-medium text-ink">${escapeHtml(k.name)} <span class="text-xs text-ink-muted">(Thứ ${k.order})</span></span>
+            <span class="text-xs text-vermilion font-semibold">Xem →</span>
+          </button>
+        `).join('');
+      } else {
+        kidsEl.innerHTML = `<div class="text-xs text-ink-muted italic">Chưa có dữ liệu con cái.</div>`;
+      }
+
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      document.getElementById('detail-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeDetail() {
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      document.getElementById('detail-drawer').classList.add('translate-x-full');
+      selectedId = null;
+      renderTree();
+    }
+
+    // =========================================================================
+    // 10. CHUYỂN TAB, MODAL NGUỒN DỮ LIỆU & TIỆN ÍCH
+    // =========================================================================
+    function getIntroContent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_INTRO);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            intro: typeof parsed.intro === 'string' ? parsed.intro : DEFAULT_INTRO_CONTENT.intro,
+            context: typeof parsed.context === 'string' ? parsed.context : DEFAULT_INTRO_CONTENT.context,
+            teachings: typeof parsed.teachings === 'string' ? parsed.teachings : DEFAULT_INTRO_CONTENT.teachings,
+          };
+        }
+      } catch (e) {
+        // Bỏ qua lỗi JSON và dùng mặc định
+      }
+      return { ...DEFAULT_INTRO_CONTENT };
+    }
+
+    function saveIntroData(data) {
+      localStorage.setItem(STORAGE_KEY_INTRO, JSON.stringify(data));
+    }
+
+    function renderIntroSections() {
+      const data = getIntroContent();
+
+      // 1. Lời giới thiệu
+      document.getElementById('display-intro').textContent = data.intro || 'Chưa có nội dung. Nhấn "Chỉnh sửa nội dung" để nhập.';
+
+      // 2. Bối cảnh lịch sử (tự động nhận diện dạng "Mốc | Nội dung")
+      const contextEl = document.getElementById('display-context');
+      const contextLines = (data.context || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      if (contextLines.length === 0) {
+        contextEl.innerHTML = `<p class="text-sm text-ink-muted italic">Chưa có nội dung. Nhấn "Chỉnh sửa nội dung" để nhập.</p>`;
+      } else if (contextLines.some((l) => l.includes('|'))) {
+        contextEl.innerHTML = `
+          <div class="relative border-l-2 border-bronze/50 ml-3 pl-5 space-y-5">
+            ${contextLines.map((line) => {
+              const parts = line.split('|');
+              if (parts.length >= 2) {
+                const era = parts[0].trim();
+                const desc = parts.slice(1).join('|').trim();
+                return `
+                  <div class="relative">
+                    <span class="w-3 h-3 rounded-full bg-vermilion border-2 border-paper-card absolute -left-[27px] top-1.5"></span>
+                    <div class="text-xs font-bold uppercase tracking-wider text-vermilion mb-1">${escapeHtml(era)}</div>
+                    <div class="text-sm sm:text-[15px] text-ink leading-relaxed bg-paper/80 rounded-xl p-3.5 border border-paper-dark">${escapeHtml(desc)}</div>
+                  </div>`;
+              }
+              return `<p class="text-sm sm:text-[15px] text-ink leading-relaxed">${escapeHtml(line)}</p>`;
+            }).join('')}
+          </div>`;
+      } else {
+        contextEl.innerHTML = `<div class="text-[15px] leading-relaxed text-ink whitespace-pre-line">${escapeHtml(data.context)}</div>`;
+      }
+
+      // 3. Lời răn dạy tổ tiên / Gia huấn
+      const teachingsEl = document.getElementById('display-teachings');
+      const teachingLines = (data.teachings || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      if (teachingLines.length === 0) {
+        teachingsEl.innerHTML = `<p class="text-sm text-ink-muted italic col-span-full">Chưa có nội dung. Nhấn "Chỉnh sửa nội dung" để nhập.</p>`;
+      } else {
+        teachingsEl.innerHTML = teachingLines.map((line, idx) => `
+          <div class="bg-paper-card rounded-xl border border-bronze/40 p-4 shadow-sm flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-vermilion/10 text-vermilion font-serif font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-vermilion/20">${idx + 1}</span>
+            <p class="font-serif italic text-[15px] leading-relaxed text-ink">“${escapeHtml(line)}”</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleIntroEdit(section) {
+      const data = getIntroContent();
+      document.getElementById(`textarea-${section}`).value = data[section] || '';
+      document.getElementById(`display-${section}`).classList.add('hidden');
+      document.getElementById(`editor-${section}`).classList.remove('hidden');
+      document.getElementById(`btn-edit-${section}`).classList.add('hidden');
+    }
+
+    function cancelIntroEdit(section) {
+      document.getElementById(`display-${section}`).classList.remove('hidden');
+      document.getElementById(`editor-${section}`).classList.add('hidden');
+      document.getElementById(`btn-edit-${section}`).classList.remove('hidden');
+    }
+
+    function saveIntroSection(section) {
+      const data = getIntroContent();
+      data[section] = document.getElementById(`textarea-${section}`).value.trim();
+      saveIntroData(data);
+      renderIntroSections();
+      cancelIntroEdit(section);
+      showToast('Đã lưu nội dung vào trình duyệt (localStorage).');
+    }
+
+    function resetIntroSection(section) {
+      const data = getIntroContent();
+      data[section] = DEFAULT_INTRO_CONTENT[section];
+      saveIntroData(data);
+      document.getElementById(`textarea-${section}`).value = data[section];
+      renderIntroSections();
+      showToast('Đã khôi phục nội dung mẫu cho mục này.');
+    }
+
+    function resetAllIntroSections() {
+      saveIntroData({ ...DEFAULT_INTRO_CONTENT });
+      renderIntroSections();
+      ['intro', 'context', 'teachings'].forEach((s) => cancelIntroEdit(s));
+      showToast('Đã khôi phục toàn bộ phần Giới thiệu & Lời răn về mẫu mặc định.');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['tree', 'intro', 'anniv', 'audit'].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-vermilion text-paper shadow-sm cursor-pointer flex items-center gap-1.5';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium text-ink-muted hover:text-ink transition cursor-pointer flex items-center gap-1.5';
+        }
+      });
+      if (tab === 'tree') resetView();
+    }
+
+    function openSourceModal() {
+      document.getElementById('source-modal').classList.remove('hidden');
+    }
+
+    function closeSourceModal() {
+      document.getElementById('source-modal').classList.add('hidden');
+    }
+
+    function loadFromUrlInput() {
+      const url = document.getElementById('csv-url-input').value.trim();
+      if (!url) {
+        showToast('Vui lòng dán đường dẫn CSV Google Sheets!', true);
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_URL, url);
+      closeSourceModal();
+      fetchCSVFromUrl(url);
+    }
+
+    function clearSavedUrl() {
+      localStorage.removeItem(STORAGE_KEY_URL);
+      document.getElementById('csv-url-input').value = '';
+      showToast('Đã xóa URL đã lưu.');
+    }
+
+    function useSampleData() {
+      closeSourceModal();
+      parseAndLoadCSV(SAMPLE_CSV, 'Đang hiển thị dữ liệu mẫu minh họa');
+      showToast('Đã quay về dữ liệu mẫu.');
+    }
+
+    function downloadSampleCSV() {
+      const blob = new Blob(['\uFEFF' + SAMPLE_CSV], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'gia_pha_mau_11_cot.csv';
+      link.click();
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium z-[60] ${isError ? 'bg-red-800 text-white' : 'bg-ink text-paper'}`;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
