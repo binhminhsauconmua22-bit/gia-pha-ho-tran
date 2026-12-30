@@ -170,7 +170,7 @@
     }
 
     .card {
-      width: 215px;
+      width: 222px;
       background: #fff;
       border: 1px solid #d5c5ab;
       border-radius: 10px;
@@ -186,6 +186,7 @@
     }
     .card-name { font-weight: 700; font-size: 15px; }
     .card-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .pending-text { color: #8c6d46; font-style: italic; }
     .card-foot {
       display: flex;
       justify-content: space-between;
@@ -201,6 +202,12 @@
       border-radius: 99px;
       font-weight: 600;
     }
+    .badge.pending {
+      background: #f5efe3;
+      color: #7c5c36;
+      font-style: italic;
+      font-weight: 500;
+    }
     .btn-mini {
       font-size: 11px;
       padding: 3px 8px;
@@ -208,6 +215,49 @@
       background: #fff;
       border-radius: 6px;
       cursor: pointer;
+    }
+
+    /* Tab Giới thiệu: chế độ đọc căn giữa */
+    .intro-reader {
+      max-width: 760px;
+      margin: 18px auto 8px;
+      padding: 36px 32px;
+      background: linear-gradient(180deg, #fffdf9 0%, #faf4e8 100%);
+      border: 1px solid #d7c5a5;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 4px #fffdf9, inset 0 0 0 5px #e6d8be;
+      text-align: center;
+    }
+    .intro-ornament {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: #8b5a2b;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .intro-display {
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .intro-editor-wrap {
+      max-width: 860px;
+      margin: 12px auto 0;
+    }
+    textarea.intro-box {
+      width: 100%;
+      min-height: 240px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .pin-input {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #cbb99a;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 13px;
     }
 
     /* Modal chi tiết */
@@ -231,27 +281,29 @@
       border: 1px solid var(--border);
     }
     .modal h3 { margin: 0 0 10px; color: var(--accent); }
-    .modal dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; font-size: 14px; }
+    .modal dl { margin: 0; display: grid; grid-template-columns: 125px 1fr; gap: 6px 10px; font-size: 14px; }
     .modal dt { font-weight: 600; color: var(--muted); }
     .modal dd { margin: 0; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
-    textarea.intro-box {
-      width: 100%;
-      min-height: 240px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #fff;
-    }
     .status-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
     .warn { color: #9a3412; font-weight: 600; }
     .ok { color: #166534; font-weight: 600; }
     table.audit { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
     table.audit th, table.audit td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
     table.audit th { background: #f5efe3; }
+
+    @media print {
+      header, .tabs, #treeTab, #auditTab, #introStyleBar, #introEditorWrap, #introStatus,
+      #btnToggleEditIntro, #btnLockIntro, #btnPrintIntro, #btnExportIntro {
+        display: none !important;
+      }
+      .intro-reader {
+        box-shadow: none;
+        border-color: #7c2d12;
+        max-width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -294,12 +346,75 @@
 
     <!-- TAB 2: GIỚI THIỆU & LỜI RĂN -->
     <section id="introTab" class="panel">
-      <h3>Giới thiệu &amp; Lời răn dòng họ</h3>
-      <textarea id="introEditor" class="intro-box" placeholder="Nhập lịch sử dòng họ, gia huấn, lời răn..."></textarea>
-      <div class="toolbar" style="margin-top: 10px;">
-        <button id="btnSaveIntro" type="button">Lưu vào trình duyệt</button>
-        <button id="btnResetIntro" type="button">Khôi phục mặc định</button>
+      <div class="toolbar" style="justify-content: space-between;">
+        <strong style="font-size: 15px; color: var(--accent);">Giới thiệu &amp; Lời răn dòng họ</strong>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btnToggleEditIntro" type="button">Sửa</button>
+          <button id="btnLockIntro" type="button">Khóa PIN</button>
+          <button id="btnExportIntro" type="button">Xuất TXT</button>
+          <button id="btnPrintIntro" type="button">In trang</button>
+        </div>
       </div>
+
+      <article id="introReader" class="intro-reader">
+        <div class="intro-ornament">❖ GIA HUẤN DÒNG HỌ TRẦN ❖</div>
+        <div id="introDisplay" class="intro-display"></div>
+      </article>
+
+      <div id="introEditorWrap" class="intro-editor-wrap" hidden>
+        <div class="toolbar" id="introStyleBar">
+          <label style="font-size:13px;">
+            Font:
+            <select id="introFont" style="padding:6px 8px;border:1px solid #cbb99a;border-radius:6px;background:#fff;">
+              <option value='Georgia, "Times New Roman", serif'>Cổ điển (Georgia / Serif)</option>
+              <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Hiện đại (Sans-serif)</option>
+              <option value='"Courier New", monospace'>Máy đánh chữ (Monospace)</option>
+            </select>
+          </label>
+
+          <label style="font-size:13px;">
+            Cỡ chữ:
+            <select id="introSize" style="padding:6px 8px;border:1px solid #cbb99a;border-radius:6px;background:#fff;">
+              <option value="15px">15px</option>
+              <option value="17px">17px (Vừa)</option>
+              <option value="19px">19px (Dễ đọc)</option>
+              <option value="22px">22px (Lớn)</option>
+            </select>
+          </label>
+
+          <label style="font-size:13px;">
+            Độ đậm:
+            <select id="introWeight" style="padding:6px 8px;border:1px solid #cbb99a;border-radius:6px;background:#fff;">
+              <option value="300">Mảnh (300)</option>
+              <option value="400">Thường (400)</option>
+              <option value="600">Hơi đậm (600)</option>
+              <option value="700">Đậm (700)</option>
+            </select>
+          </label>
+
+          <label style="font-size:13px;">
+            Màu chữ:
+            <select id="introTone" style="padding:6px 8px;border:1px solid #cbb99a;border-radius:6px;background:#fff;">
+              <option value="#2b1d14">Đen mực</option>
+              <option value="#5a493c">Nâu nhạt</option>
+              <option value="#7c2d12">Đỏ son gia phả</option>
+            </select>
+          </label>
+
+          <label style="font-size:13px;">
+            Mã PIN:
+            <input id="introPinInput" class="pin-input" type="password" maxlength="12" placeholder="Mặc định 1992" />
+          </label>
+        </div>
+
+        <textarea id="introEditor" class="intro-box" placeholder="Nhập lịch sử dòng họ, gia huấn, lời răn..."></textarea>
+        <div class="toolbar" style="margin-top: 10px;">
+          <button id="btnSaveIntro" class="active" type="button">Lưu &amp; Xem lại</button>
+          <button id="btnCancelIntro" type="button">Hủy sửa</button>
+          <button id="btnResetIntro" type="button">Khôi phục mặc định</button>
+        </div>
+      </div>
+
       <div id="introStatus" class="status-note"></div>
     </section>
 
@@ -333,9 +448,19 @@
       'id', 'parent_id', 'generation', 'order', 'name',
       'alias', 'gender', 'birth_death', 'death_anniv', 'spouse', 'bio'
     ];
-    const INTRO_KEY = 'giapha_tran_intro_v1';
+    const INTRO_KEY = 'giapha_tran_intro_v2';
+    const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v2';
+    const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
+    const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
+    const DEFAULT_PIN = '1992';
     const DEFAULT_INTRO =
       'Tôn kính tổ tiên, đoàn kết nội tộc, hiếu học trọng nghĩa, giữ gìn nề nếp gia phong Dòng Họ Trần.';
+    const DEFAULT_INTRO_STYLE = {
+      font: 'Georgia, "Times New Roman", serif',
+      size: '19px',
+      weight: '400',
+      tone: '#2b1d14'
+    };
 
     let viewMode = 'focus';
     let focusId = null;
@@ -353,6 +478,18 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatBirthDeath(val) {
+      const clean = String(val ?? '').trim();
+      return clean ? esc(clean) : '<span class="pending-text">Đang cập nhật</span>';
+    }
+
+    function formatDescBadge(count) {
+      if (count > 0) {
+        return `<span class="badge">${count} hậu duệ</span>`;
+      }
+      return '<span class="badge pending">Hậu duệ: Đang cập nhật</span>';
+    }
+
     function initTabs() {
       document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -364,20 +501,192 @@
       });
     }
 
-    function initIntro() {
+    function applyIntroStyle(style) {
+      const display = document.getElementById('introDisplay');
+      const editor = document.getElementById('introEditor');
+      const props = {
+        fontFamily: style.font,
+        fontSize: style.size,
+        fontWeight: style.weight,
+        color: style.tone,
+        lineHeight: '1.85'
+      };
+      Object.assign(display.style, props);
+      Object.assign(editor.style, props);
+
+      document.getElementById('introFont').value = style.font;
+      document.getElementById('introSize').value = style.size;
+      document.getElementById('introWeight').value = style.weight;
+      document.getElementById('introTone').value = style.tone;
+    }
+
+    function getStoredPin() {
+      return localStorage.getItem(INTRO_PIN_KEY) || DEFAULT_PIN;
+    }
+
+    function isPinLocked() {
+      return localStorage.getItem(INTRO_LOCKED_KEY) === '1';
+    }
+
+    function syncLockButton() {
+      const btn = document.getElementById('btnLockIntro');
+      btn.textContent = isPinLocked() ? 'Đã khóa PIN' : 'Khóa PIN';
+      btn.classList.toggle('active', isPinLocked());
+    }
+
+    function setIntroEditMode(isEditing) {
+      document.getElementById('introReader').hidden = isEditing;
+      document.getElementById('introEditorWrap').hidden = !isEditing;
+      document.getElementById('btnToggleEditIntro').textContent = isEditing ? 'Đang sửa' : 'Sửa';
+      document.getElementById('btnToggleEditIntro').classList.toggle('active', isEditing);
+    }
+
+    async function loadIntroFromFile() {
+      const display = document.getElementById('introDisplay');
       const editor = document.getElementById('introEditor');
       const status = document.getElementById('introStatus');
-      editor.value = localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO;
+
+      let text = localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO;
+      let sourceNote = 'Đang dùng bản lưu tạm trên trình duyệt.';
+
+      try {
+        const res = await fetch('./intro.txt', { cache: 'no-store' });
+        if (res.ok) {
+          const remoteText = await res.text();
+          if (remoteText.trim().length > 0) {
+            text = remoteText;
+            sourceNote = 'Đã đồng bộ từ tệp intro.txt (hiển thị chung cho mọi người).';
+          }
+        }
+      } catch (_) {
+        // Khi mở trực tiếp bằng file:// hoặc thiếu intro.txt, giữ bản localStorage / mặc định
+      }
+
+      editor.value = text;
+      display.textContent = text;
+      status.innerHTML = `<span class="ok">${esc(sourceNote)}</span>`;
+    }
+
+    function initIntro() {
+      const display = document.getElementById('introDisplay');
+      const editor = document.getElementById('introEditor');
+      const pinInput = document.getElementById('introPinInput');
+      const status = document.getElementById('introStatus');
+
+      const fallbackText = localStorage.getItem(INTRO_KEY) ?? DEFAULT_INTRO;
+      editor.value = fallbackText;
+      display.textContent = fallbackText;
+      pinInput.value = getStoredPin();
+
+      let savedStyle = DEFAULT_INTRO_STYLE;
+      try {
+        savedStyle = { ...DEFAULT_INTRO_STYLE, ...JSON.parse(localStorage.getItem(INTRO_STYLE_KEY) || '{}') };
+      } catch (_) {}
+      applyIntroStyle(savedStyle);
+      setIntroEditMode(false);
+      syncLockButton();
+
+      const readStyle = () => ({
+        font: document.getElementById('introFont').value,
+        size: document.getElementById('introSize').value,
+        weight: document.getElementById('introWeight').value,
+        tone: document.getElementById('introTone').value
+      });
+
+      ['introFont', 'introSize', 'introWeight', 'introTone'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          const next = readStyle();
+          applyIntroStyle(next);
+          localStorage.setItem(INTRO_STYLE_KEY, JSON.stringify(next));
+        });
+      });
+
+      document.getElementById('btnToggleEditIntro').addEventListener('click', () => {
+        const currentlyEditing = !document.getElementById('introEditorWrap').hidden;
+        if (currentlyEditing) return;
+
+        if (isPinLocked()) {
+          const entered = window.prompt('Nhập mã PIN để mở khóa chỉnh sửa lời răn:');
+          if (entered === null) return;
+          if (entered !== getStoredPin()) {
+            status.innerHTML = '<span class="warn">Mã PIN không đúng.</span>';
+            return;
+          }
+          localStorage.setItem(INTRO_LOCKED_KEY, '0');
+          syncLockButton();
+        }
+        editor.value = display.textContent;
+        setIntroEditMode(true);
+        status.textContent = '';
+      });
+
+      document.getElementById('btnLockIntro').addEventListener('click', () => {
+        if (!isPinLocked()) {
+          localStorage.setItem(INTRO_LOCKED_KEY, '1');
+          setIntroEditMode(false);
+          syncLockButton();
+          status.innerHTML = '<span class="ok">Đã bật khóa PIN cho nút Sửa.</span>';
+        } else {
+          const entered = window.prompt('Nhập mã PIN hiện tại để tắt khóa:');
+          if (entered === null) return;
+          if (entered !== getStoredPin()) {
+            status.innerHTML = '<span class="warn">Mã PIN không đúng.</span>';
+            return;
+          }
+          localStorage.setItem(INTRO_LOCKED_KEY, '0');
+          syncLockButton();
+          status.textContent = 'Đã tắt khóa PIN.';
+        }
+      });
+
+      document.getElementById('btnCancelIntro').addEventListener('click', () => {
+        editor.value = display.textContent;
+        setIntroEditMode(false);
+        status.textContent = 'Đã hủy thay đổi.';
+      });
 
       document.getElementById('btnSaveIntro').addEventListener('click', () => {
-        localStorage.setItem(INTRO_KEY, editor.value);
-        status.innerHTML = '<span class="ok">Đã lưu nội dung vào localStorage.</span>';
+        const text = editor.value;
+        const style = readStyle();
+        const nextPin = (pinInput.value || '').trim() || DEFAULT_PIN;
+
+        localStorage.setItem(INTRO_KEY, text);
+        localStorage.setItem(INTRO_STYLE_KEY, JSON.stringify(style));
+        localStorage.setItem(INTRO_PIN_KEY, nextPin);
+        display.textContent = text;
+        applyIntroStyle(style);
+        setIntroEditMode(false);
+        status.innerHTML =
+          '<span class="warn">Đã lưu bản nháp trên máy này. Để mọi người thấy, hãy bấm Xuất TXT và ghi đè tệp intro.txt trên máy chủ.</span>';
       });
+
       document.getElementById('btnResetIntro').addEventListener('click', () => {
-        editor.value = DEFAULT_INTRO;
-        localStorage.setItem(INTRO_KEY, DEFAULT_INTRO);
-        status.textContent = 'Đã khôi phục lời răn mặc định.';
+        localStorage.removeItem(INTRO_KEY);
+        localStorage.removeItem(INTRO_STYLE_KEY);
+        localStorage.setItem(INTRO_PIN_KEY, DEFAULT_PIN);
+        pinInput.value = DEFAULT_PIN;
+        applyIntroStyle(DEFAULT_INTRO_STYLE);
+        setIntroEditMode(false);
+        loadIntroFromFile();
       });
+
+      document.getElementById('btnExportIntro').addEventListener('click', () => {
+        const blob = new Blob([display.textContent || ''], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'intro.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        status.innerHTML = '<span class="ok">Đã tải xuống intro.txt để đưa lên cùng index.html và data.csv.</span>';
+      });
+
+      document.getElementById('btnPrintIntro').addEventListener('click', () => {
+        setIntroEditMode(false);
+        window.print();
+      });
+
+      loadIntroFromFile();
     }
 
     function loadCsvText(csvText, sourceLabel) {
@@ -519,15 +828,17 @@
       const p = nodeMap.get(id);
       if (!p) return;
       modalPersonId = id;
-      document.getElementById('modalTitle').textContent = p.name || '(Chưa rõ tên)';
+      const descCount = countDescendants(id);
+      document.getElementById('modalTitle').textContent = p.name || 'Đang cập nhật';
       const rows = [
-        ['ID / Đời', `${p.id} • Đời ${p.generation || '?'}`],
-        ['Tự / Biệt hiệu', p.alias || '-'],
-        ['Giới tính', p.gender || '-'],
-        ['Năm sinh - mất', p.birth_death || '-'],
-        ['Ngày giỗ', p.death_anniv || '-'],
-        ['Bạn đời', p.spouse || '-'],
-        ['Tiểu sử', p.bio || '-']
+        ['ID / Đời', `${p.id} • Đời ${p.generation || 'Đang cập nhật'}`],
+        ['Tự / Biệt hiệu', p.alias || 'Đang cập nhật'],
+        ['Giới tính', p.gender || 'Đang cập nhật'],
+        ['Năm sinh - mất', p.birth_death || 'Đang cập nhật'],
+        ['Hậu duệ', descCount > 0 ? `${descCount} người` : 'Đang cập nhật'],
+        ['Ngày giỗ', p.death_anniv || 'Đang cập nhật'],
+        ['Bạn đời', p.spouse || 'Đang cập nhật'],
+        ['Tiểu sử', p.bio || 'Đang cập nhật']
       ];
       document.getElementById('modalBody').innerHTML = rows
         .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
@@ -562,12 +873,12 @@
 
       return `
         <div class="card ${isFocus ? 'focus' : ''}" data-focus="${esc(person.id)}">
-          <div class="card-name">${esc(person.name || '(Chưa rõ tên)')}</div>
-          <div class="card-meta">Đời ${esc(person.generation || '?')}${person.birth_death ? ' • ' + esc(person.birth_death) : ''}</div>
+          <div class="card-name">${esc(person.name || 'Đang cập nhật')}</div>
+          <div class="card-meta">Đời ${esc(person.generation || '?')} • ${formatBirthDeath(person.birth_death)}</div>
           ${person.alias ? `<div class="card-meta">Tự: ${esc(person.alias)}</div>` : ''}
           ${person.spouse ? `<div class="card-meta">Phối ngẫu: ${esc(person.spouse)}</div>` : ''}
           <div class="card-foot">
-            <span class="badge">${desc ? desc + ' hậu duệ' : 'Chưa có con'}</span>
+            ${formatDescBadge(desc)}
             ${toggleHtml}
           </div>
         </div>
