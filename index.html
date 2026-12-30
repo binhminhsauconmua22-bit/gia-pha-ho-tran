@@ -476,18 +476,20 @@
         .replace(/"/g, '&quot;');
     }
 
-    function normalizeIntroText(raw) {
-      return String(raw ?? '')
-        .replace(/^\uFEFF/, '')
-        .replace(/\r\n?/g, '\n')
-        .replace(/[ \t]+([,.;:!?…])/g, '$1')
-        .replace(/([([{“‘])[ \t]+/g, '$1')
-        .replace(/[ \t]+([)\]}”’])/g, '$1')
-        .replace(/[ \t]{2,}/g, ' ')
-        .replace(/\n[ \t]+/g, '\n')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
-    }
+   function normalizeIntroText(raw) {
+  return String(raw ?? '')
+    .replace(/^\uFEFF/, '')
+    .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t]+([,.;:!?…])/g, '$1')
+    .replace(/([([{“‘])[ \t]+/g, '$1')
+    .replace(/[ \t]+([)\]}”’])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n[ \t]+\n/g, '\n\n')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
     function renderIntroParagraphs(text) {
       const display = document.getElementById('introDisplay');
