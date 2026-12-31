@@ -450,7 +450,9 @@
     const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v4';
     const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
     const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
-    const DEFAULT_PIN = '1992';
+   const DEFAULT_PIN = '1992';
+    const ROOT_TARGET_ID = ''; // Thay bằng id thật của Cụ Trần Văn Lễ nếu muốn khớp cứng theo id
+    const ROOT_TARGET_NAME = 'trần văn lễ';
     const DEFAULT_INTRO =
       'Tôn kính tổ tiên, đoàn kết nội tộc, hiếu học trọng nghĩa, giữ gìn nề nếp gia phong Dòng Họ Trần.';
     const DEFAULT_INTRO_STYLE = {
@@ -459,7 +461,6 @@
       weight: '600',
       tone: '#2b1d14'
     };
-
     let viewMode = 'focus';
     let focusId = null;
     let modalPersonId = null;
@@ -1068,8 +1069,12 @@
     function initControls() {
       document.getElementById('btnFocus').addEventListener('click', () => setViewMode('focus'));
       document.getElementById('btnTree').addEventListener('click', () => setViewMode('tree'));
-      document.getElementById('btnRoot').addEventListener('click', () => {
-        const root = getRoots()[0];
+    document.getElementById('btnRoot').addEventListener('click', () => {
+        const byId = ROOT_TARGET_ID ? nodeMap.get(ROOT_TARGET_ID) : null;
+        const byName = [...nodeMap.values()].find(p =>
+          String(p.name || '').trim().toLowerCase().includes(ROOT_TARGET_NAME)
+        );
+        const root = byId || byName || getRoots()[0];
         if (root) focusOn(root.id);
       });
       document.getElementById('btnExpand').addEventListener('click', expandAll);
