@@ -125,7 +125,7 @@ D5_08,D4_19,11,2,Đạt [?],,Nam [?],[Chưa rõ],,,Con thứ 2 bà Trần Thúy 
 D5_09,D4_21,11,1,Vũ [?],,Nam [?],[Chưa rõ],,,Con bà Trần Thị Bích Lan (họ cha chưa rõ trong gia phả).
 D5_10,D4_22,11,1,Trần Thị Minh,,Nữ,[Chưa rõ],,,Con thứ 1 ông Trần Văn Thái & bà Đỗ Thị Oanh.
 D5_11,D4_22,11,2,Trần Thị Dịu,,Nữ,[Chưa rõ],,,Con thứ 2 ông Trần Văn Thái & bà Đỗ Thị Oanh.
-D5_12,D4_23,11,1,Trần Văn Phú,,Nam,Sinh năm 1988,,,Con thứ 1 ông Trần Văn Hồng & bà Lưu Thị Ngọc.
+D5_12,D4_23,11,1,Trần Văn Phú,,Nam,Sinh năm 1988,,Bà Lã Thị Mỹ Linh sinh năm 1993,Con thứ 1 ông Trần Văn Hồng & bà Lưu Thị Ngọc.
 D5_13,D4_23,11,2,Trần Văn Toàn,,Nam,Sinh năm 1992,,,Con thứ 2 ông Trần Văn Hồng & bà Lưu Thị Ngọc (người lập bảng).
 D5_14,D4_24,11,1,Trần Văn Đương,,Nam,Sinh năm 1994,,,Con thứ 1 (trai) ông Trần Văn Dương & bà Trần Thị Nhung.
 D5_15,D4_24,11,2,Trần Thị Nhường,,Nữ,Sinh năm 1991,,,Con thứ 2 (gái) ông Trần Văn Dương & bà Trần Thị Nhung (con gái cả tuy nhiên do quy ước hiển thị nên xếp sau).
@@ -142,6 +142,6 @@ D5_25,D4_28,11,1,Trần Văn Toản,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Tr
 D5_26,D4_28,11,2,Trần Thị Nhãn,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) bà Trần Thị Nhâm.
 D5_27,D4_29,11,1,Nguyễn Văn Khá,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
 D5_28,D4_29,11,2,Nguyễn Văn Huỳnh,,Nam,[Chưa rõ],,,Con thứ 2 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
-D5_29,D4_30,11,1,[Đang cập nhật - Con trai 1],,Nam,[Chưa rõ],,,Con trai thứ 1 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
-D5_30,D4_30,11,2,[Đang cập nhật - Con trai 2],,Nam,[Chưa rõ],,,Con trai thứ 2 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
+D5_29,D4_30,11,1,[Con trai 1 tên Quyền],,Nam,[Chưa rõ],,,Con trai thứ 1 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
+D5_30,D4_30,11,2,[Con trai 2 tên Quang],,Nam,[Chưa rõ],,,Con trai thứ 2 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
 D5_31,D4_31,11,1,Trần Cát Minh Khuê,,Nữ,Sinh: 07/01/2026,,,Con ông Trần Duy Tịnh & bà Phạm Hải Yến.
