@@ -31,7 +31,6 @@
       border-bottom: 3px solid #d4a359;
     }
     header h1 { margin: 0; font-size: 24px; letter-spacing: 0.02em; }
-    header p { margin: 6px 0 0; opacity: 0.9; font-size: 14px; }
 
     .container { max-width: 1280px; margin: 0 auto; padding: 18px; }
 
@@ -308,7 +307,6 @@
 <body>
   <header>
     <h1>Gia Phả Dòng Họ Trần</h1>
-    <p>Số hóa và tra cứu nhanh</p>
   </header>
 
   <div class="container">
@@ -435,7 +433,7 @@
       <h3 id="modalTitle">Thông tin thành viên</h3>
       <dl id="modalBody"></dl>
       <div class="modal-actions">
-        <button id="btnModalFocus" type="button" class="tab-btn active">Đặt làm tâm tiêu điểm</button>
+        <button id="btnModalFocus" type="button" class="tab-btn active">Đặt làm tâm Tiêu điểm</button>
         <button id="btnModalClose" type="button" class="tab-btn">Đóng</button>
       </div>
     </div>
@@ -450,8 +448,8 @@
     const INTRO_STYLE_KEY = 'giapha_tran_intro_style_v4';
     const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
     const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
-   const DEFAULT_PIN = '1992';
-    const ROOT_TARGET_ID = ''; // Thay bằng id thật của Cụ Trần Văn Lễ nếu muốn khớp cứng theo id
+    const DEFAULT_PIN = '1992';
+    const ROOT_TARGET_ID = ''; // Thay bằng id thật của Cụ Trần Văn Lễ trong data.csv nếu muốn khớp cứng theo id
     const ROOT_TARGET_NAME = 'trần văn lễ';
     const DEFAULT_INTRO =
       'Tôn kính tổ tiên, đoàn kết nội tộc, hiếu học trọng nghĩa, giữ gìn nề nếp gia phong Dòng Họ Trần.';
@@ -461,6 +459,7 @@
       weight: '600',
       tone: '#2b1d14'
     };
+
     let viewMode = 'focus';
     let focusId = null;
     let modalPersonId = null;
@@ -1069,7 +1068,7 @@
     function initControls() {
       document.getElementById('btnFocus').addEventListener('click', () => setViewMode('focus'));
       document.getElementById('btnTree').addEventListener('click', () => setViewMode('tree'));
-    document.getElementById('btnRoot').addEventListener('click', () => {
+      document.getElementById('btnRoot').addEventListener('click', () => {
         const byId = ROOT_TARGET_ID ? nodeMap.get(ROOT_TARGET_ID) : null;
         const byName = [...nodeMap.values()].find(p =>
           String(p.name || '').trim().toLowerCase().includes(ROOT_TARGET_NAME)
