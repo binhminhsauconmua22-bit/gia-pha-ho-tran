@@ -74,8 +74,8 @@ D3_22,D2_10,9,3,Trần Thị Thành,,Nữ,[Chưa rõ],,Phạm Minh Giao,"Đi O.D
 D3_23,D2_10,9,4,Trần Thị Nội,,Nữ,[Chưa rõ],,Nguyễn Văn Yến,"Di cư 1954, đi O.D.P. sang Hoa Kỳ 1985. Sinh 3 trai, 5 gái."
 D3_24,D2_10,9,5,Trần Thị Kim Oanh,,Nữ,[Chưa rõ],,Nguyễn Quang Hùng,"Cử nhân sư phạm. Đi O.D.P. sang Illinois, Hoa Kỳ đầu 1991. Sinh 2 con: Huy, Thảo."
 D3_25,D2_11,9,1,Trần Khắc Trinh,,Nam,Sinh 1937 (Đinh Sửu),,Đỗ Thúy Hồng,"Chuẩn Úy, Sĩ quan Thủ quỹ Trung đoàn 43. Vượt biên sang Hoa Kỳ; có công tái xây dựng Từ đường Sĩ Hội (7-1992). Sinh 7 con."
-D3_26,D2_11,9,2,Trần Ngọc Oánh,,Nam,[Chưa rõ],,"1. Bà Cả (Trần Thị Ngoạt, mất 6-6-1989); 2. Bà Hai (Phạm Thị Mùa)","Làm nông tại thôn Sĩ Hội. Sinh 9 con (6 trai, 3 gái) với Bà Cả Trần Thị Ngoạt và 1 con trai (Trần Duy Tịnh) với Bà Hai Phạm Thị Mùa. Quy ước sắp xếp: nam trước, nữ sau."
-D3_27,D2_11,9,3,Trần Văn Hùng,,Nam,[Chưa rõ],,1. Bà Cả [Chưa rõ tên]; 2. Bà Hai (Lại Thị Liệu),"Sinh sống tại làng Sĩ Hội. Sinh 4 gái với vợ đầu, 4 trai với vợ kế."
+D3_26,D2_11,9,2,Trần Ngọc Oánh,,Nam,1936-2018,,"1. Bà Cả (Đỗ Thị Ngoạt, gia phả gốc ghi Trần Thị Ngoạt, mất 6-6-1989); 2. Bà Hai (Phạm Thị Mùa)","Làm nông tại thôn Sĩ Hội. Sinh 9 con (6 trai, 3 gái) với Bà Cả Trần Thị Ngoạt và 1 con trai (Trần Duy Tịnh) với Bà Hai Phạm Thị Mùa."
+D3_27,D2_11,9,3,Trần Văn Hùng,,Nam,[Chưa rõ],,1. Bà Cả [Chưa rõ tên]; 2. Bà Hai (Lại Thị Liệu),"Sinh sống tại làng Sĩ Hội. Sinh 4 gái với vợ đầu, 4 trai với vợ kế (trong đó 2 Ông Trần Văn Bắc và Trần Văn Bình là con riêng của Bà Liệu)."
 D3_28,D2_11,9,4,Trần Minh Dũng,,Nam,[Chưa rõ],,Trần Thị Liên,"Đi Bộ đội vượt Trường Sơn. Sinh 2 trai, 3 gái."
 D3_29,D2_12,9,1,Trần Ngọc Liễn,Giáo Sĩ Hội / Ba Xạo,Nam,Sinh 24-7-1926 (Bính Dần),,"Vũ Thị Tẻo (mất 1-8-1993, thọ 68)","Tác giả tập Gia Phả này. Đi O.D.P. sang Calgary, Canada 2-12-1991. Sinh 6 con: Thích, Ngọc, Ngà, Liêm, Thoa, Thảo."
 D3_30,D2_12,9,2,Trần Ngọc Cửu,,Nam,Sinh 10-6-1942 (Nhâm Ngọ),,1. Nguyễn Thị Huệ (ly dị); 2. Nguyễn Thị Bảo Lộc,"Đại Úy trừ bị Quân nhu. Đi H.O.20 sang California, Hoa Kỳ cuối 1993. Sinh 4 trai."
@@ -96,23 +96,23 @@ D4_19,D3_25,10,5,Trần Thúy Thoa,,Nữ,[Chưa rõ],,[Chưa rõ],"Con thứ 5 �
 D4_20,D3_25,10,6,Trần Thị Vân Trang,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 6 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng.
 D4_21,D3_25,10,7,Trần Thị Bích Lan,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 7 ông Trần Khắc Trinh & bà Đỗ Thúy Hồng. Có con tên Vũ (Đời 11).
 D4_22,D3_26,10,1,Trần Văn Thái,,Nam,[Chưa rõ],,Đỗ Thị Oanh,"Con thứ 1 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 con gái: Trần Thị Minh, Trần Thị Dịu."
-D4_23,D3_26,10,2,Trần Văn Hồng,Trần Đình Hồng (theo gia phả gốc),Nam,[Chưa rõ],,Lưu Thị Ngọc,"Con thứ 2 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Thân phụ người lập bảng. Sinh 2 con trai: Trần Văn Phú, Trần Văn Toàn."
+D4_23,D3_26,10,2,Trần Văn Hồng,Trần Đình Hồng (theo gia phả gốc),Nam,Sinh năm 1963,,Lưu Thị Ngọc,"Con thứ 2 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Thân phụ người lập bảng. Sinh 2 con trai: Trần Văn Phú, Trần Văn Toàn."
 D4_24,D3_26,10,3,Trần Văn Dương,Trần Xuân Dương (theo gia phả gốc),Nam,[Chưa rõ],,Trần Thị Nhung,"Con thứ 3 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 1 trai (Trần Văn Đương), 1 gái (Trần Thị Nhường)."
-D4_25,D3_26,10,4,Trần Ngọc Hướng,Trần Văn Hướng [?],Nam,[Chưa rõ],,Lại Thị Ngoãn,"Con thứ 4 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lưu ý đối chiếu tên đệm (Ngọc/Văn). Sinh 1 trai (Trần Văn Hoan), 2 gái (Trần Thị Hoài, Trần Thị Hương)."
+D4_25,D3_26,10,4,Trần Ngọc Hướng,Trần Văn Hướng,Nam,[Chưa rõ],,Lại Thị Ngoãn,"Con thứ 4 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 1 trai (Trần Văn Hoan), 2 gái (Trần Thị Hoài, Trần Thị Hương)."
 D4_26,D3_26,10,5,Trần Văn Đông,,Nam,[Chưa rõ],,Trần Thị Hường,"Con thứ 5 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 trai (Trần Duy Lượng, Trần Ngọc Duy), 2 gái (Trần Thị Hạnh, Trần Thị Xuân)."
-D4_27,D3_26,10,6,Trần Ngọc Thạch,Trần Ngọc Thạnh [?],Nam,[Chưa rõ],,T Thị Tâm [Chưa rõ họ đầy đủ],"Con thứ 6 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lưu ý đối chiếu tên (Thạch/Thạnh). Sinh 1 trai (Trần Ngọc Vũ), 1 gái (Trần Thị Linh)."
-D4_28,D3_26,10,7,Trần Thị Nhâm,,Nữ,[Chưa rõ],,[Đã ly hôn chồng - Chưa rõ tên],"Con thứ 7 (gái đầu) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt (sắp xếp nam trước, nữ sau nên sau chú Thạch). Sinh 1 trai (Trần Văn Toản), 1 gái (Trần Thị Nhãn)."
-D4_29,D3_26,10,8,Trần Thị Bích,,Nữ,[Chưa rõ],,Nguyễn Văn Đại,"Con thứ 8 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Sinh 2 con trai: Nguyễn Văn Khá, Nguyễn Văn Huỳnh."
-D4_30,D3_26,10,9,Trần Thị Nguyệt,,Nữ,[Chưa rõ],,Nguyễn Văn Thuận,Con thứ 9 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Có 2 con trai đang cập nhật.
-D4_31,D3_26,10,10,Trần Duy Tịnh,Trần Văn Tịnh (theo gia phả gốc),Nam,[Chưa rõ],,Đỗ Thị Yến,Con thứ 10 (con trai Bà Hai Phạm Thị Mùa). Có 1 con đang cập nhật.
+D4_27,D3_26,10,6,Trần Ngọc Thạch,,Nam,[Chưa rõ],,T Thị Tâm [Chưa rõ họ đầy đủ],"Con thứ 6 (trai) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lưu ý đối chiếu tên (Thạch/Thạnh). Sinh 1 trai (Trần Ngọc Vũ), 1 gái (Trần Thị Linh)."
+D4_28,D3_26,10,7,Trần Thị Nhâm,,Nữ,[Chưa rõ],,[Đã ly hôn chồng - Chưa rõ tên],"Con gái đầu ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt (sắp xếp nam trước, nữ sau nên hiển thị sau ông Trần Ngọc Thạch). Sinh 1 trai (Trần Văn Toản), 1 gái (Trần Thị Nhãn)."
+D4_29,D3_26,10,8,Trần Thị Bích,,Nữ,[Chưa rõ],,Nguyễn Văn Đại,"Con thứ 8 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lấy chồng gần nhà là Ông Nguyễn Văn Đại. Sinh 2 con trai: Nguyễn Văn Khá, Nguyễn Văn Huỳnh."
+D4_30,D3_26,10,9,Trần Thị Nguyệt,,Nữ,[Chưa rõ],,Nguyễn Văn Thuận,Con thứ 9 (gái) ông Trần Ngọc Oánh & Bà Cả Trần Thị Ngoạt. Lấy chồng là ông Nguyễn Văn Thuận ở Hải Dương và sinh sống tại Hải Dương. Có 2 con trai đang cập nhật.
+D4_31,D3_26,10,10,Trần Duy Tịnh,Trần Văn Tịnh (theo gia phả gốc),Nam,Sinh năm 1992,,Nguyễn Hải Yến,Con thứ 10 (con trai) của Ông Trần Ngọc Oánh và Bà Hai Phạm Thị Mùa. Có 1 con đang cập nhật.
 D4_32,D3_27,10,1,Trần Thị Huyền,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 1 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
 D4_33,D3_27,10,2,Trần Thị Hằng,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 2 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
 D4_34,D3_27,10,3,Trần Thị Thảo,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 3 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
 D4_35,D3_27,10,4,Trần Thị Yến,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 4 ông Trần Văn Hùng (Bà Cả - chưa rõ tên).
-D4_36,D3_27,10,5,Trần Văn Bưởng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 5 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
-D4_37,D3_27,10,6,Trần Hữu Kiên,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 6 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
-D4_38,D3_27,10,7,Trần Văn Bắc,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bình],,[Chưa rõ],Con thứ 7 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu). Sinh đôi với Trần Văn Bình.
-D4_39,D3_27,10,8,Trần Văn Bình,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bắc],,[Chưa rõ],Con thứ 8 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu). Sinh đôi với Trần Văn Bắc.
+D4_36,D3_27,10,5,Trần Văn Cường,,Nam,Sinh năm 1988,,[Chưa rõ],Con thứ 5 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
+D4_37,D3_27,10,6,Trần Văn Kiên,,Nam,Sinh năm 1991,,[Chưa rõ],Con thứ 6 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu).
+D4_38,D3_27,10,7,Trần Văn Bắc,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bình],,[Chưa rõ],"Con thứ 7 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu, con riêng của Bà Liệu). Sinh đôi với Trần Văn Bình."
+D4_39,D3_27,10,8,Trần Văn Bình,,Nam,[Chưa rõ - sinh đôi với Trần Văn Bắc],,[Chưa rõ],"Con thứ 8 ông Trần Văn Hùng (Bà Hai Lại Thị Liệu, con riêng của Bà Liệu). Sinh đôi với Trần Văn Bắc."
 D4_40,D3_28,10,1,Trần Văn Sửu,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 1 ông Trần Minh Dũng & bà Trần Thị Liên.
 D4_41,D3_28,10,2,Trần Văn Trọng,,Nam,[Chưa rõ],,[Chưa rõ],Con thứ 2 ông Trần Minh Dũng & bà Trần Thị Liên.
 D4_42,D3_28,10,3,Trần Thị Huyền,,Nữ,[Chưa rõ],,[Chưa rõ],Con thứ 3 ông Trần Minh Dũng & bà Trần Thị Liên.
@@ -125,23 +125,23 @@ D5_08,D4_19,11,2,Đạt [?],,Nam [?],[Chưa rõ],,,Con thứ 2 bà Trần Thúy 
 D5_09,D4_21,11,1,Vũ [?],,Nam [?],[Chưa rõ],,,Con bà Trần Thị Bích Lan (họ cha chưa rõ trong gia phả).
 D5_10,D4_22,11,1,Trần Thị Minh,,Nữ,[Chưa rõ],,,Con thứ 1 ông Trần Văn Thái & bà Đỗ Thị Oanh.
 D5_11,D4_22,11,2,Trần Thị Dịu,,Nữ,[Chưa rõ],,,Con thứ 2 ông Trần Văn Thái & bà Đỗ Thị Oanh.
-D5_12,D4_23,11,1,Trần Văn Phú,,Nam,[Chưa rõ],,,Con thứ 1 ông Trần Văn Hồng & bà Lưu Thị Ngọc.
-D5_13,D4_23,11,2,Trần Văn Toàn,,Nam,[Chưa rõ],,,Con thứ 2 ông Trần Văn Hồng & bà Lưu Thị Ngọc (người lập bảng).
-D5_14,D4_24,11,1,Trần Văn Đương,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Văn Dương & bà Trần Thị Nhung.
-D5_15,D4_24,11,2,Trần Thị Nhường,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Văn Dương & bà Trần Thị Nhung.
-D5_16,D4_25,11,1,Trần Văn Hoan,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
-D5_17,D4_25,11,2,Trần Thị Hoài,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
+D5_12,D4_23,11,1,Trần Văn Phú,,Nam,Sinh năm 1988,,,Con thứ 1 ông Trần Văn Hồng & bà Lưu Thị Ngọc.
+D5_13,D4_23,11,2,Trần Văn Toàn,,Nam,Sinh năm 1992,,,Con thứ 2 ông Trần Văn Hồng & bà Lưu Thị Ngọc (người lập bảng).
+D5_14,D4_24,11,1,Trần Văn Đương,,Nam,Sinh năm 1994,,,Con thứ 1 (trai) ông Trần Văn Dương & bà Trần Thị Nhung.
+D5_15,D4_24,11,2,Trần Thị Nhường,,Nữ,Sinh năm 1991,,,Con thứ 2 (gái) ông Trần Văn Dương & bà Trần Thị Nhung (con gái cả tuy nhiên do quy ước hiển thị nên xếp sau).
+D5_16,D4_25,11,1,Trần Văn Hoan,,Nam,Sinh năm 1993,,,Con thứ 1 (trai) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
+D5_17,D4_25,11,2,Trần Thị Hoài,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn (con gái cả tuy nhiên do quy ước hiển thị nên xếp sau).
 D5_18,D4_25,11,3,Trần Thị Hương,,Nữ,[Chưa rõ],,,Con thứ 3 (gái) ông Trần Ngọc Hướng & bà Lại Thị Ngoãn.
 D5_19,D4_26,11,1,Trần Duy Lượng,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Văn Đông & bà Trần Thị Hường.
 D5_20,D4_26,11,2,Trần Ngọc Duy,,Nam,[Chưa rõ],,,Con thứ 2 (trai) ông Trần Văn Đông & bà Trần Thị Hường.
-D5_21,D4_26,11,3,Trần Thị Hạnh,,Nữ,[Chưa rõ],,,Con thứ 3 (gái) ông Trần Văn Đông & bà Trần Thị Hường.
-D5_22,D4_26,11,4,Trần Thị Xuân,,Nữ,[Chưa rõ],,,Con thứ 4 (gái) ông Trần Văn Đông & bà Trần Thị Hường.
-D5_23,D4_27,11,1,Trần Ngọc Vũ,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Ngọc Thạch & bà T Thị Tâm.
-D5_24,D4_27,11,2,Trần Thị Linh,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Thạch & bà T Thị Tâm.
+D5_21,D4_26,11,3,Trần Thị Hạnh,,Nữ,[Chưa rõ],,,Con thứ 3 (gái) ông Trần Văn Đông & bà Trần Thị Hường (con gái cả tuy nhiên do quy ước hiển thị nên xếp sau).
+D5_22,D4_26,11,4,Trần Thị Xuân,,Nữ,[Chưa rõ],,,Con thứ 4 (gái) ông Trần Văn Đông & bà Trần Thị Hường (con gái thứ 2 tuy nhiên do quy ước hiển thị nên xếp sau).
+D5_23,D4_27,11,1,Trần Ngọc Vũ,,Nam,[Chưa rõ],,,Con thứ 1 (trai) ông Trần Ngọc Thạch & bà Trần Thị Tâm.
+D5_24,D4_27,11,2,Trần Thị Linh,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) ông Trần Ngọc Thạch & bà T Thị Tâm (con gái cả tuy nhiên do quy ước hiển thị nên xếp sau).
 D5_25,D4_28,11,1,Trần Văn Toản,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Trần Thị Nhâm.
 D5_26,D4_28,11,2,Trần Thị Nhãn,,Nữ,[Chưa rõ],,,Con thứ 2 (gái) bà Trần Thị Nhâm.
 D5_27,D4_29,11,1,Nguyễn Văn Khá,,Nam,[Chưa rõ],,,Con thứ 1 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
 D5_28,D4_29,11,2,Nguyễn Văn Huỳnh,,Nam,[Chưa rõ],,,Con thứ 2 (trai) bà Trần Thị Bích & ông Nguyễn Văn Đại.
 D5_29,D4_30,11,1,[Đang cập nhật - Con trai 1],,Nam,[Chưa rõ],,,Con trai thứ 1 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
 D5_30,D4_30,11,2,[Đang cập nhật - Con trai 2],,Nam,[Chưa rõ],,,Con trai thứ 2 bà Trần Thị Nguyệt & ông Nguyễn Văn Thuận.
-D5_31,D4_31,11,1,[Đang cập nhật - Con chú Tịnh],,[Chưa rõ],[Chưa rõ],,,Con ông Trần Duy Tịnh & bà Đỗ Thị Yến.
+D5_31,D4_31,11,1,[Đang cập nhật - Con Ông Trần Duy Tịnh],,[Chưa rõ],[Chưa rõ],,,Con ông Trần Duy Tịnh & bà Phạm Hải Yến.
