@@ -449,8 +449,8 @@
     const INTRO_PIN_KEY = 'giapha_tran_intro_pin_v1';
     const INTRO_LOCKED_KEY = 'giapha_tran_intro_locked_v1';
     const DEFAULT_PIN = '1992';
-    const ROOT_TARGET_ID = 'T6_01'; // Thay bằng id thật của Cụ Trần Văn Lễ trong data.csv nếu muốn khớp cứng theo id
-    const ROOT_TARGET_NAME = 'trần văn lễ';
+    const ROOT_TARGET_ID = ''; // Điền ID thật của Cụ Trần Đình Lễ nếu muốn khóa cứng theo ID
+    const ROOT_TARGET_NAMES = ['tran dinh le', 'tran van le'];
     const DEFAULT_INTRO =
       'Tôn kính tổ tiên, đoàn kết nội tộc, hiếu học trọng nghĩa, giữ gìn nề nếp gia phong Dòng Họ Trần.';
     const DEFAULT_INTRO_STYLE = {
@@ -474,6 +474,32 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function normalizeSearchText(str) {
+      return String(str ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function findThuyToNode() {
+      const byId = ROOT_TARGET_ID ? nodeMap.get(String(ROOT_TARGET_ID).trim()) : null;
+      if (byId) return { person: byId, source: 'id' };
+
+      const targets = ROOT_TARGET_NAMES.map(normalizeSearchText).filter(Boolean);
+      const byName = [...nodeMap.values()].find(p => targets.some(t => normalizeSearchText(p.name).includes(t)));
+      if (byName) return { person: byName, source: 'name' };
+
+      const byAlias = [...nodeMap.values()].find(p => targets.some(t => normalizeSearchText(p.alias).includes(t)));
+      if (byAlias) return { person: byAlias, source: 'alias' };
+
+      const fallback = getRoots()[0] || null;
+      return { person: fallback, source: 'root' };
     }
 
     function normalizeIntroText(raw) {
@@ -586,9 +612,7 @@
             sourceNote = 'Đã đồng bộ từ tệp intro.txt (hiển thị chung cho mọi người).';
           }
         }
-      } catch (_) {
-        // Khi mở trực tiếp bằng file:// hoặc thiếu intro.txt, giữ bản localStorage / mặc định
-      }
+      } catch (_) {}
 
       editor.value = text;
       renderIntroParagraphs(text);
@@ -786,8 +810,8 @@
         list.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
       });
 
-      const roots = getRoots();
-      focusId = roots[0]?.id ?? null;
+      const { person: initialRoot } = findThuyToNode();
+      focusId = initialRoot?.id ?? null;
       collapseToDefault(false);
       renderAudit(nodeMap.size, sourceLabel);
       renderCurrentView();
@@ -1069,12 +1093,13 @@
       document.getElementById('btnFocus').addEventListener('click', () => setViewMode('focus'));
       document.getElementById('btnTree').addEventListener('click', () => setViewMode('tree'));
       document.getElementById('btnRoot').addEventListener('click', () => {
-        const byId = ROOT_TARGET_ID ? nodeMap.get(ROOT_TARGET_ID) : null;
-        const byName = [...nodeMap.values()].find(p =>
-          String(p.name || '').trim().toLowerCase().includes(ROOT_TARGET_NAME)
-        );
-        const root = byId || byName || getRoots()[0];
-        if (root) focusOn(root.id);
+        const { person, source } = findThuyToNode();
+        if (!person) return;
+        focusOn(person.id);
+        document.getElementById('loadStatus').innerHTML =
+          source === 'root'
+            ? `<span class="warn">Không khớp Trần Đình Lễ / Trần Văn Lễ — đang về gốc: ${esc(person.name || person.id)}.</span>`
+            : `<span class="ok">Đã về mốc: ${esc(person.name || person.id)}</span>`;
       });
       document.getElementById('btnExpand').addEventListener('click', expandAll);
       document.getElementById('btnCollapse').addEventListener('click', () => collapseToDefault(true));
